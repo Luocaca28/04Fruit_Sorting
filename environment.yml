@@ -1,0 +1,7 @@
+name: fruit_mujoco
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -e .
+      - pytest

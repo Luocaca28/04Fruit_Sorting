@@ -1,0 +1,38 @@
+# 柔性感知的水果分拣系统
+
+当前采用的机械臂仿真模型是 **Franka Panda + Sharpa Wave 左手**。项目使用
+MuJoCo Menagerie 的 `franka_emika_panda/panda_nohand.xml` 与
+`sharpa_wave/left_hand.xml` 及其原始网格，在运行时组合并导出模型。
+
+## 当前模型
+
+- 组合脚本：[build_panda_sharpa.py](scripts/sharpa/build_panda_sharpa.py)
+- 导出的场景：[panda_sharpa.xml](outputs/sharpa/panda_sharpa.xml)
+- 与当前模型一致的整机图：[panda_sharpa_mounted_full.png](outputs/sharpa/panda_sharpa_mounted_full.png)
+- 手部视图：[掌心](outputs/sharpa/panda_sharpa_mounted_palm.png)、[侧面](outputs/sharpa/panda_sharpa_mounted_side.png)
+- 验证脚本：[test_panda_sharpa.py](scripts/sharpa/test_panda_sharpa.py)
+
+新工作区从[复现指南](docs/REPRODUCIBILITY.md)开始。初始化 Menagerie 子模块和
+`fruit_mujoco` 后，在项目根目录生成缺失的组合模型并运行集成测试。
+
+```bash
+if [ ! -e outputs/sharpa/panda_sharpa.xml ]; then
+  python -B scripts/sharpa/build_panda_sharpa.py
+fi
+python -B scripts/sharpa/test_panda_sharpa.py
+```
+
+渲染脚本在导入 MuJoCo 前设置 OSMesa 环境变量。组合模型的 XML 引用
+`mujoco_menagerie/` 中的网格文件，因此使用或迁移该 XML 时须同时保留原始模型资源。
+模型安装、验证结果和渲染说明见 [Sharpa 实验说明](scripts/sharpa/README.md)。
+
+## 目录
+
+- `mujoco_menagerie/`：官方 Panda 与 Sharpa Wave 原始模型及网格。
+- `scripts/sharpa/`：当前组合模型的构建、渲染与验证脚本。
+- `outputs/sharpa/`：当前模型 XML 与渲染图。
+- `assets/`、`configs/`、`src/fruit_sorting/`：后续水果分拣开发的资源、配置与 Python 包骨架。
+- `tests/`、`data/`、`experiments/`、`docs/`：后续测试、数据、实验分析与文档目录。
+
+`mujoco_menagerie/` 通过 Git 子模块固定上游模型版本。生成的组合 XML、视频、
+CSV 和其他运行结果在 `outputs/` 本地保存。

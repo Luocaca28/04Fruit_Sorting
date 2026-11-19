@@ -1,0 +1,57 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Generated artifacts and datasets stay in the local workspace.
+outputs/
+data/raw/
+data/processed/
+data/synthetic/
+
+# Keep datasets and experiment products local.
+/data/
+*.csv
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.npy
+*.npz
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Local caches and temporary files.
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.cache/
+/tmp/
+*.log
+*.tmp
+*.tmp.*
+*.part
+*.partial
+
+# Credentials and machine-local environment files.
+.env
+.env.*
+!.env.example
+.envrc
+.netrc
+.git-credentials
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.json
+access_token*
