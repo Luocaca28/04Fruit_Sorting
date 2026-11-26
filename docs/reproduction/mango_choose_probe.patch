@@ -1,0 +1,15 @@
+--- a/scripts/sharpa/mango/adaptive_control.py
++++ b/scripts/sharpa/mango/adaptive_control.py
+@@ -44,0 +45,12 @@
++
++
++def choose_probe(prior):
++    """Select the largest measured clearance shortfall on a reserved finger."""
++    chosen = next((candidate for candidate in prior.get("candidates", ())
++                   if candidate["id"] == prior.get("selected")), {})
++    margins = prior.get("additional_preshape_margin_m", ())
++    reserved = {digit for digit, margin in zip(DIGITS[1:], margins[1:]) if margin > 0}
++    evidence = (row for row in chosen.get("preshape_gap_evidence", ())
++                if row["digit"] in reserved and row["unmet_goal_m"] > 0)
++    return dict(max(evidence, key=lambda row: row["unmet_goal_m"],
++                    default={"digit": "pinky", "unmet_goal_m": 0.}))
