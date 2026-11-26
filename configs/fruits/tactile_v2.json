@@ -1,0 +1,27 @@
+{
+  "preshape": {
+    "full_flatness": 0.065,
+    "extra_pad_clearance_m": [0.0, 0.0008, 0.0012, 0.0004, 0.0],
+    "maximum_opening_progress": 0.030,
+    "sweep_samples": 9
+  },
+  "contact": {
+    "seek_rate": 0.11,
+    "one_side_rate": 0.08,
+    "onset_n": 0.15,
+    "contact_close_rate": 0.035,
+    "load_ramp_s": 0.32,
+    "rise_limit_n_s": 25.0
+  },
+  "support": {
+    "probe_lift_m": 0.009,
+    "probe_s": 0.36,
+    "retract_s": 0.35,
+    "timeout_s": 0.60,
+    "dwell_s": 0.08,
+    "max_table_weight_fraction": 0.12,
+    "min_hand_weight_fraction": 0.78,
+    "min_opposition_cosine": 0.55,
+    "min_opposed_force_n": 0.20
+  }
+}

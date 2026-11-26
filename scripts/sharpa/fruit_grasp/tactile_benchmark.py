@@ -288,6 +288,10 @@ class BenchmarkScene(MultiFruitScene):
         self.unload(self.phases["release_timeout_s"])
         return "wrist held and pads unloaded"
 
+    def confirm_support(self):
+        """Optional probe before entering the normal lift."""
+        return np.zeros(3)
+
     def execute(self):
         c = self.phases
         self.stage("APPROACH", "Begin the shared Panda trajectory")
@@ -312,12 +316,14 @@ class BenchmarkScene(MultiFruitScene):
         while True:
             try:
                 self.close()
+                lift_origin = self.confirm_support()
                 if self.recoveries:
                     self.note("recovery_succeeded", "Retry established stable tactile load")
                 break
             except GraspFault as exc:
                 if (self.policy != "adaptive" or self.recoveries >= c["max_retries"]
-                        or str(exc) not in {"bilateral_contact_timeout", "insufficient_force_timeout", "force_safety_limit"}):
+                        or str(exc) not in {"bilateral_contact_timeout", "insufficient_force_timeout", "force_safety_limit",
+                                         "support_not_verified"}):
                     raise
                 self.recoveries += 1
                 self.stage("RECOVERY", f"{exc}; unload and return to the calibrated preshape")
@@ -331,7 +337,7 @@ class BenchmarkScene(MultiFruitScene):
         self.lift_started = self.data.time
         self.stage("LIFT", "Begin shared lift trajectory")
         lift, move, seat_offset = self.travel_offsets()
-        self.path(np.zeros(3), lift, c["lift_s"], self.grasp_command, self.carry_guard)
+        self.path(lift_origin, lift, c["lift_s"], self.grasp_command, self.carry_guard)
         self.check_wrist(lift)
         self.stage("HOLD", "Wrist reached free-lift waypoint")
         self.path(lift, lift, c["hold_s"], self.grasp_command, self.carry_guard)
@@ -385,14 +391,14 @@ def trial_metrics(scene, seed, fruit, mode, xy, failure, phase):
                 if hasattr(scene, "grasp_start") else None, duration_s=float(scene.data.time))
 
 
-def run_case(folder, protocol, fruit, mode, seed, provider=None):
+def run_case(folder, protocol, fruit, mode, seed, provider=None, *, scene_type=BenchmarkScene):
     folder.mkdir(parents=True, exist_ok=False)
     cfg, plan = load_configuration()
     xy = plan["center"][:2] + np.random.default_rng(seed).uniform(-1., 1., 2) * protocol["xy_jitter_m"]
     failure, failure_phase, scene = "", "", None
     with (folder / "simulation.log").open("x", encoding="utf-8") as log, redirect_stdout(log):
         try:
-            scene = BenchmarkScene(plan, folder, cfg, protocol, fruit, mode, xy, provider)
+            scene = scene_type(plan, folder, cfg, protocol, fruit, mode, xy, provider)
             scene.evaluator = TrialEvaluation(protocol["evaluation"], scene.dt, scene.start_ball[:2], MOVE[:2])
             save_json(folder / "scene_geometry.json", scene.scene_info)
             scene.execute()

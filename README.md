@@ -30,6 +30,10 @@ python -B scripts/sharpa/test_panda_sharpa.py
 
 Panda–Sharpa 多水果工作台支持固定位置 Baseline 与逐指触觉 P 控制 Ours。协议、复现命令、状态判定和视觉接入见[触觉抓取对照实验](docs/tactile_benchmark.md)，开工审查与实测数据见[2026-11-26 研发进度](docs/progress/2026-11-26.md)。
 
+## 触觉抓取 V2.0
+
+V2 增加形状自适应预成形、低峰值接触建立和试抬支撑确认。三组对照、未参与调参的种子、消融和复现命令见[触觉抓取 V2.0](docs/tactile_benchmark_v2.md)。[番茄 V1 失败诊断](docs/tomato_grasp_failure_diagnosis.md)记录逐种子证据。
+
 ## 目录
 
 - `mujoco_menagerie/`：官方 Panda 与 Sharpa Wave 原始模型及网格。
