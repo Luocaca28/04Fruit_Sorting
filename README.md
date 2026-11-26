@@ -26,6 +26,10 @@ python -B scripts/sharpa/test_panda_sharpa.py
 `mujoco_menagerie/` 中的网格文件，因此使用或迁移该 XML 时须同时保留原始模型资源。
 模型安装、验证结果和渲染说明见 [Sharpa 实验说明](scripts/sharpa/README.md)。
 
+## 触觉闭环与对照实验
+
+Panda–Sharpa 多水果工作台支持固定位置 Baseline 与逐指触觉 P 控制 Ours。协议、复现命令、状态判定和视觉接入见[触觉抓取对照实验](docs/tactile_benchmark.md)，开工审查与实测数据见[2026-11-26 研发进度](docs/progress/2026-11-26.md)。
+
 ## 目录
 
 - `mujoco_menagerie/`：官方 Panda 与 Sharpa Wave 原始模型及网格。
