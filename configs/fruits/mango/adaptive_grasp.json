@@ -1,0 +1,17 @@
+{
+  "base_config": "configs/fruits/mango/day6_continuous.json",
+  "vision_safety_source": "configs/fruits/mango/day9_validation.json",
+  "cases": [
+    {"id": "scan004_nominal", "specimen": "mango_scan_004", "yaw_deg": 72, "seed": 9204},
+    {"id": "scan002_nominal", "specimen": "mango_scan_002", "yaw_deg": 72, "seed": 9202,
+     "long_fruit_tray": true},
+    {"id": "scan002_thin_fixture", "specimen": "mango_scan_002", "yaw_deg": 72, "seed": 9202,
+     "long_fruit_tray": true, "thin_fixture": true},
+    {"id": "scan003_boundary", "specimen": "mango_scan_003", "yaw_deg": 72, "seed": 9203,
+     "long_fruit_tray": true, "diagnostic_width": true},
+    {"id": "scan001_workspace", "specimen": "mango_scan_001", "yaw_deg": 72, "seed": 9201,
+     "long_fruit_tray": true, "plan_only": true}
+  ],
+  "planner": {},
+  "control": {}
+}

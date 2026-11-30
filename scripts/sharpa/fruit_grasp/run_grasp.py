@@ -224,6 +224,9 @@ class Trial:
         if depth > .0015 or hand_table_n > 4 or self_n > 5:
             raise RuntimeError(f"Unexpected collision at {phase}, penetration {depth*1000:.3f} mm, "
                                f"hand/table {hand_table_n:.3f} N, self-contact {self_n:.3f} N")
+        self.check_workspace(fruit, phase)
+
+    def check_workspace(self, fruit, phase):
         if float(np.linalg.norm(fruit[:2] - self.plan["center"][:2])) > .065 or self.height() < -.004:
             raise RuntimeError(f"Sphere rolled out of the workspace or fell at {phase}")
 

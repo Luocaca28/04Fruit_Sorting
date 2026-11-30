@@ -1,0 +1,19 @@
+{
+  "nominal_normal_n": [1.50, 0.72, 0.68, 0.64, 0.78],
+  "soft_force_n": 2.40,
+  "abort_force_n": 3.00,
+  "self_contact_abort_n": 1.50,
+  "nonpad_abort_n": 0.04,
+  "hand_table_abort_n": 0.20,
+  "xy_deadband_m": 0.001,
+  "xy_alert_m": 0.006,
+  "slip_alert_m": 0.008,
+  "slip_abort_m": 0.011,
+  "torque_deadband_nm": 0.008,
+  "max_balance_open_rate_rad_s": 0.04,
+  "arm_speed_rad_s": 0.45,
+  "arm_accel_rad_s2": 4.0,
+  "finger_speed_rad_s": 0.65,
+  "finger_accel_rad_s2": 8.0,
+  "place_duration_scale": 1.35
+}

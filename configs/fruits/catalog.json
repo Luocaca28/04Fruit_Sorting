@@ -1,0 +1,5 @@
+{
+  "apple": {"vision_wrap_timeout_s": 4.75, "settle_timeout_s": 8.0, "retreat_clearance_xyz_m": [0.03, 0.023, 0.065], "id": "F01", "name": "Apple", "axes_m": [0.037, 0.037, 0.036], "mass_kg": 0.155, "pad_friction": [0.99, 0.006, 0.0004], "table_friction": [0.95, 0.95, 0.006, 0.00065, 0.00065], "soft_force_n": 2.4, "abort_force_n": 3.0},
+  "orange": {"id": "F02", "name": "Orange", "axes_m": [0.035, 0.035, 0.035], "mass_kg": 0.145, "pad_friction": [1.0, 0.006, 0.0004], "table_friction": [0.97, 0.97, 0.006, 0.00065, 0.00065], "soft_force_n": 2.4, "abort_force_n": 3.0},
+  "tomato": {"id": "F03", "name": "Tomato", "axes_m": [0.034, 0.034, 0.032], "mass_kg": 0.130, "pad_friction": [0.96, 0.006, 0.0004], "table_friction": [0.94, 0.94, 0.006, 0.00065, 0.00065], "soft_force_n": 2.25, "abort_force_n": 2.9}
+}

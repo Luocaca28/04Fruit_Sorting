@@ -391,7 +391,7 @@ def trial_metrics(scene, seed, fruit, mode, xy, failure, phase):
                 if hasattr(scene, "grasp_start") else None, duration_s=float(scene.data.time))
 
 
-def run_case(folder, protocol, fruit, mode, seed, provider=None, *, scene_type=BenchmarkScene):
+def run_case(folder, protocol, fruit, mode, seed, provider=None, *, scene_type=BenchmarkScene, on_scene=None):
     folder.mkdir(parents=True, exist_ok=False)
     cfg, plan = load_configuration()
     xy = plan["center"][:2] + np.random.default_rng(seed).uniform(-1., 1., 2) * protocol["xy_jitter_m"]
@@ -430,6 +430,8 @@ def run_case(folder, protocol, fruit, mode, seed, provider=None, *, scene_type=B
         for name, rows in (("grasp_trajectory", scene.trace), ("grasp_events", scene.events),
                            ("grasp_contact_force", scene.forces), ("grasp_contact_pairs", scene.contacts)):
             write_rows(folder / f"{name}.csv", rows)
+        if on_scene is not None:
+            on_scene(scene)
     result = trial_metrics(scene, seed, fruit, mode, xy, failure, failure_phase)
     save_json(folder / "metrics.json", result)
     print(json.dumps(result), flush=True)

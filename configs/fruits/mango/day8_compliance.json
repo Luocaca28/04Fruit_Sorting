@@ -1,0 +1,79 @@
+{
+  "risk": {
+    "high_force_thresholds_n": [
+      1.4,
+      1.8,
+      2.4
+    ],
+    "engineering_stop_n": 3.0,
+    "sustained_event_s": 0.05,
+    "peak_context_s": 0.08,
+    "report_event_threshold_n": 1.8,
+    "load_share_min_total_n": 0.2,
+    "phases": [
+      "PROBE",
+      "CONTACT_CONFIRMED",
+      "WRAP",
+      "GRASP_STABLE",
+      "LIFT",
+      "HOLD",
+      "TRANSPORT",
+      "PLACE",
+      "RELEASE",
+      "RETREAT"
+    ]
+  },
+  "compliance": {
+    "tiers": [
+      {
+        "id": "compliant",
+        "target_stiffness_n_m": 750.0
+      },
+      {
+        "id": "intermediate",
+        "target_stiffness_n_m": 1500.0
+      },
+      {
+        "id": "stiff",
+        "target_stiffness_n_m": 3000.0
+      }
+    ],
+    "damping_ratio": 1.0,
+    "press_plate_mass_kg": 0.03,
+    "fruit_support_stiffness_n_m": 10000.0,
+    "fruit_support_damping_ns_m": 100.0,
+    "bench_load_steps_n": [
+      0.35,
+      0.75,
+      1.2,
+      1.65
+    ],
+    "bench_step_s": 0.55,
+    "bench_initial_settle_s": 1.1,
+    "bench_recovery_s": 1.1,
+    "bench_timestep_s": 0.001,
+    "plate_position_limits_m": [
+      -0.004,
+      0.004
+    ],
+    "grasp_tier": "stiff",
+    "grasp_condition": "nominal"
+  },
+  "peak_limit": {
+    "conditions": [
+      "vision_bias",
+      "yaw_minus"
+    ],
+    "engage_filtered_n": 1.52,
+    "span_n": 0.1,
+    "opposition_cosine": -0.4,
+    "opposition_floor_n": 0.7,
+    "opposition_span_n": 0.4,
+    "min_opposite_digits": 2,
+    "minimum_each_opposed_n": 0.2,
+    "max_open_rate_rad_s": 0.018,
+    "state_slew_per_s": 4.0,
+    "cumulative_correction_cap_rad": 0.036,
+    "success_margin_slip_mm": 0.5
+  }
+}

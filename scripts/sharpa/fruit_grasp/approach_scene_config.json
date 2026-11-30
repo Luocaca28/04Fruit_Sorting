@@ -1,0 +1,12 @@
+{
+  "table_size_m": [0.8, 0.6],
+  "table_top_m": 0.72,
+  "table_center_xy_m": [0.65, 0.10],
+  "table_thickness_m": 0.042,
+  "robot_mount_top_m": 0.32,
+  "sphere_radius_m": 0.035,
+  "min_table_clearance_m": 0.006,
+  "min_preshape_fruit_gap_m": 0.004,
+  "min_palm_clearance_m": 0.012,
+  "min_runtime_palm_clearance_m": 0.006
+}

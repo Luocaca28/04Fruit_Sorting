@@ -1,0 +1,27 @@
+{
+  "base_config": "configs/fruits/mango/day6_continuous.json",
+  "scenarios": [
+    {"id": "nominal", "seed": 9000},
+    {"id": "xy_shift", "seed": 9001, "base_config": "configs/fruits/mango/day6_continuous_shifted.json"},
+    {"id": "yaw_shift", "seed": 9002, "yaw_delta_deg": [3, -3, 7]},
+    {"id": "light_appearance", "seed": 9003,
+     "light_scale": {"overhead_key": 0.79, "overhead_fill": 0.83, "headlight": 0.90},
+     "fruit_material": {"specular": 0.04, "shininess": 0.18}},
+    {"id": "partial_occlusion", "seed": 9004,
+     "occlusion_px": [[125, 187, 151, 291]],
+     "expected_review_instances": [2]},
+    {"id": "nominal_repeat", "seed": 9000}
+  ],
+  "primary": ["nominal", "xy_shift", "yaw_shift", "light_appearance", "partial_occlusion"],
+  "faults": [
+    {"id": "depth_lost", "seed": 9010, "fault": "depth_lost"},
+    {"id": "unreachable_ik", "seed": 9011, "fault": "unreachable_ik", "planner_bias_x_m": 0.36},
+    {"id": "probe_timeout", "seed": 9012, "fault": "probe_timeout"},
+    {"id": "hold_slip", "seed": 9013, "fault": "hold_slip", "hold_delay_s": 0.25, "simulated_slip_m": 0.0115},
+    {"id": "force_trip", "seed": 9014, "fault": "force_trip", "simulated_force_n": 3.01},
+    {"id": "bad_bin_verification", "seed": 9015, "fault": "bad_bin_verification"},
+    {"id": "stale_duplicate", "seed": 9016, "fault": "stale_duplicate"}
+  ],
+  "vision_safety": {"min_frame_valid_depth_fraction": 0.8, "coverage_guard_pixel_margin": 3},
+  "candidate_controller": "configs/fruits/mango/day8_compliance.json"
+}

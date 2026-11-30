@@ -1,0 +1,29 @@
+{
+  "allocation": {
+    "sample_period_s": 0.01,
+    "allocation_period_s": 0.02,
+    "target_slew_n_s": 1.2,
+    "contact_dwell_s": 0.06,
+    "contact_loss_dwell_s": 0.055,
+    "retained_force_fraction": 0.92,
+    "max_release_n": 0.10,
+    "active_n": 0.18,
+    "minimum_initial_pads": 5,
+    "common_pad_cap_n": 1.95,
+    "preload_n": 0.24,
+    "friction_prior": 0.75,
+    "support_factor": 1.28,
+    "slip_reserve_n": 0.16,
+    "infeasible_dwell_s": 0.16
+  },
+  "risk_proxy_threshold_n": 1.5,
+  "conditions": {
+    "standard": {},
+    "carry_pulse": {"during": "TRANSPORT", "after_s": 0.55, "duration_s": 0.18, "force_world_n": [0.0, -0.25, 0.0]}
+  },
+  "mango": {
+    "config": "configs/fruits/mango/adaptive_grasp.json",
+    "case": "scan004_nominal",
+    "xy_jitter_m": [0.003, 0.002]
+  }
+}

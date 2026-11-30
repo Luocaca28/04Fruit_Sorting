@@ -1,0 +1,78 @@
+{
+  "infeed_xy_m": [
+    0.512,
+    0.1033
+  ],
+  "infeed_roi_world_xy_m": [
+    0.42,
+    0.61,
+    0.02,
+    0.186
+  ],
+  "long_axis_cutoffs_m": [
+    0.103,
+    0.122
+  ],
+  "grading_guard_band_m": 0.004,
+  "soft_force_n": 2.4,
+  "abort_force_n": 3.0,
+  "bin_inner_xy_m": [
+    0.13,
+    0.122
+  ],
+  "bin_rim_height_m": 0.008,
+  "bin_outer_x_m": 0.63,
+  "bins": {
+    "review": {
+      "y_m": -0.245,
+      "rgba": [
+        0.73,
+        0.58,
+        0.31,
+        1
+      ]
+    },
+    "medium": {
+      "y_m": -0.104,
+      "rgba": [
+        0.2,
+        0.46,
+        0.5,
+        1
+      ]
+    },
+    "small": {
+      "y_m": 0.037,
+      "rgba": [
+        0.24,
+        0.4,
+        0.63,
+        1
+      ]
+    },
+    "reject": {
+      "y_m": 0.178,
+      "rgba": [
+        0.68,
+        0.25,
+        0.23,
+        1
+      ]
+    },
+    "large": {
+      "y_m": 0.319,
+      "rgba": [
+        0.28,
+        0.56,
+        0.36,
+        1
+      ]
+    }
+  },
+  "specimen_yaw_deg": {
+    "mango_scan_001": 0,
+    "mango_scan_002": 0,
+    "mango_scan_003": 0,
+    "mango_scan_004": 0
+  }
+}

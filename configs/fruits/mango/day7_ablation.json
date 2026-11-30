@@ -1,0 +1,28 @@
+{
+  "baseline": "configs/fruits/mango/day6_continuous.json",
+  "historical_reference": "outputs/sharpa/mango_auto_sorting/day6_continuous/attempt_06",
+  "fixed": {
+    "probe_rate": 0.12,
+    "probe_travel": 0.061,
+    "wrap_times_s": [0.0, 0.64, 1.28, 1.9, 2.55, 3.25],
+    "wrap_progress": [
+      [0, 0, 0, 0, 0],
+      [-0.164, -0.120, -0.166, -0.109, -0.007],
+      [-0.087, -0.085, -0.132, -0.074, 0.003],
+      [-0.052, -0.063, -0.098, -0.067, 0.011],
+      [-0.037, -0.059, -0.092, -0.061, 0.020],
+      [-0.018, -0.057, -0.081, -0.059, 0.021]
+    ],
+    "lift_ramp_s": 1.65,
+    "carry_progress": [-0.010, -0.026, -0.047, -0.054, 0.005]
+  },
+  "conditions": [
+    {"id": "nominal", "kind": "entry", "seed": 7040},
+    {"id": "xy_day6", "kind": "xy", "seed": 7041, "xy_delta_m": [0.005, -0.008]},
+    {"id": "xy_reverse", "kind": "xy", "seed": 7042, "xy_delta_m": [-0.005, 0.005]},
+    {"id": "yaw_plus", "kind": "yaw", "seed": 7043, "yaw_delta_deg": 3},
+    {"id": "yaw_minus", "kind": "yaw", "seed": 7044, "yaw_delta_deg": -3},
+    {"id": "vision_bias", "kind": "vision", "seed": 7045, "approach_bias_m": [0.002, -0.002, 0.0]},
+    {"id": "friction_low", "kind": "friction", "seed": 7046, "pad_slide_mu": 0.90}
+  ]
+}

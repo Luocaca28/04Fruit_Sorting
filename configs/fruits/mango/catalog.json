@@ -1,0 +1,18 @@
+{
+  "asset_family": "ambientCG_3DMango001",
+  "model_label": "广西品种近似仿真模型",
+  "physics": {"kind":"rigid_convex_scan", "pad_friction":[0.9,0.006,0.0004], "table_friction":[0.85,0.85,0.006,0.00065,0.00065], "reference_force_soft_N":2.4,"reference_force_abort_N":3.0},
+  "cultivars": {
+    "guiqi": {"name":"桂七芒（桂热芒82号）","curve":0.13,"taper":0.10,"green":[100,141,55],"ripe":[147,163,58],"blush":[178,155,57],"sizes":{"small":[116,65,55,0.205],"medium":[132,72,61,0.270],"large":[148,79,67,0.355]}},
+    "tainong1": {"name":"台农1号芒","curve":0.07,"taper":0.15,"green":[143,156,65],"ripe":[223,168,47],"blush":[201,79,46],"sizes":{"small":[101,65,57,0.202],"medium":[115,74,62,0.264],"large":[126,81,68,0.332]}},
+    "jinhuang": {"name":"金煌芒","curve":0.18,"taper":0.19,"green":[151,163,64],"ripe":[222,166,40],"blush":[230,191,51],"sizes":{"small":[166,92,76,0.605],"medium":[193,105,86,0.815],"large":[222,118,96,1.075]}}
+  },
+  "grading": {
+    "status":"engineering_demonstration_only",
+    "long_axis_m_cutoffs":[0.12,0.16],
+    "weighed_mass_kg_cutoffs":[0.25,0.55],
+    "official_thresholds":null,
+    "standard":"NY/T 3011-2025",
+    "standard_url":"https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=51D65ECF24DB1D34E06397BE0A0AB9D5"
+  }
+}

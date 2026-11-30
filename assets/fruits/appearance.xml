@@ -1,0 +1,10 @@
+<fruit_appearances>
+  <apple rgba=".66 .043 .065 1">
+    <geom type="capsule" fromto="0 0 .033 .002 .002 .042" size=".0016" rgba=".29 .16 .08 1"/>
+  </apple>
+  <orange rgba=".99 .39 .032 1"/>
+  <tomato rgba=".91 .11 .061 1">
+    <geom type="ellipsoid" pos="0 0 .0318" size=".008 .006 .0014" rgba=".17 .33 .065 1"/>
+    <geom type="capsule" fromto="-.009 .003 .031 .009 -.003 .031" size=".0011" rgba=".17 .33 .065 1"/>
+  </tomato>
+</fruit_appearances>

@@ -169,7 +169,7 @@ def plot_statistics(plot_dir, fruit, groups, totals):
                 "Fraction of valid trials", "Milestone")
 
 
-def render_video(folder, output, ffmpeg, mode, seed):
+def render_video(folder, output, ffmpeg, mode, seed, *, label=None):
     replay = Replay(folder)
     model, data = replay.model, replay.data
     width, height, fps = 960, 540, 15
@@ -199,7 +199,7 @@ def render_video(folder, output, ffmpeg, mode, seed):
                     draw = ImageDraw.Draw(image)
                     draw.rectangle((0, 0, width, 37), fill="#182632")
                     load = sum(float(row[f"touch_{digit}_n"]) for digit in DIGITS)
-                    status = f"{LABELS[mode]}   Seed {seed}   {when:5.2f} s   {state}   Raw touch {load:4.2f} N"
+                    status = f"{label or LABELS[mode]}   Seed {seed}   {when:5.2f} s   {state}   Raw touch {load:4.2f} N"
                     draw.text((14, 7), status, fill="white", font=font)
                     encoder.stdin.write(image.tobytes())
                     manifest.append(dict(frame=frame, video_time_s=frame/fps, simulation_time_s=when,

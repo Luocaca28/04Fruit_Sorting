@@ -122,6 +122,11 @@ class Grasp(Trial):
         self.pad_index = {geom: i for i, geom in enumerate(self.pad_ids)}
         self.hand = np.array([m.body(int(b)).name.startswith("wave_") for b in m.geom_bodyid])
         self.arm = np.array([m.body(int(b)).name.startswith("link") for b in m.geom_bodyid])
+        self.initialize_feedback()
+        self.sample(self.state)
+
+    def initialize_feedback(self):
+        m = self.model
         self.dt = m.opt.timestep
         self.lo = np.maximum(m.jnt_range[:29, 0], m.actuator_ctrlrange[:, 0])
         self.hi = np.minimum(m.jnt_range[:29, 1], m.actuator_ctrlrange[:, 1])
@@ -152,7 +157,6 @@ class Grasp(Trial):
         self.state = "APPROACH"
         self.start_ball = self.data.xpos[self.fruit].copy()
         self.release_hand = self.hand_pose(RELEASE_PROGRESS) + self.spread
-        self.sample(self.state)
 
     def sample(self, phase):
         inherited_error = None
@@ -225,9 +229,12 @@ class Grasp(Trial):
                 return
         raise RuntimeError(f"{self.state} timed out before {reason}")
 
+    def feedback_pad_gap(self, geom):
+        return mujoco.mj_geomDistance(self.model, self.data, geom, self.ball, .12, None)
+
     def probe_hand(self, closing=True):
         f = self.filtered[PROBE]
-        gap = mujoco.mj_geomDistance(self.model, self.data, self.pad_ids[PROBE], self.ball, .12, None)
+        gap = self.feedback_pad_gap(self.pad_ids[PROBE])
         # Stop advancing on a light, filtered contact and back off stronger loading.
         if f >= DETECT_N:
             rate = np.clip(.26*(.095-f), -.090, 0.)
@@ -257,9 +264,12 @@ class Grasp(Trial):
     def check_probe(self):
         if np.any(np.delete(self.normal, PROBE) > ACTIVE_N):
             raise RuntimeError("Non-probe finger made contact before wrapping")
+        self.check_probe_displacement()
+        return self.normal[PROBE] > ACTIVE_N and self.filtered[PROBE] >= DETECT_N
+
+    def check_probe_displacement(self):
         if np.linalg.norm(self.data.xpos[self.fruit, :2]-self.start_ball[:2]) > .006:
             raise RuntimeError("Probe displaced the ball more than 6 mm")
-        return self.normal[PROBE] > ACTIVE_N and self.filtered[PROBE] >= DETECT_N
 
     def relative(self):
         return np.array([self.trace[-1][f"ball_rel_wrist_m_{axis}"] for axis in "xyz"])

@@ -10,5 +10,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["mujoco==3.3.7", "numpy", "Pillow", "matplotlib"]
 
+[project.optional-dependencies]
+vision = ["opencv-python-headless==4.12.0.88"]
+mango = ["opencv-python-headless==4.12.0.88", "scipy", "trimesh"]
+
 [tool.setuptools.packages.find]
 where = ["src"]

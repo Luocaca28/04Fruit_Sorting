@@ -1,0 +1,118 @@
+{
+  "density_kg_m3_estimate": 1050,
+  "historical_controls": [
+    "guiqi_large_clear",
+    "tainong1_large_clear",
+    "jinhuang_large_clear"
+  ],
+  "specimens": [
+    {
+      "id": "mango_scan_001",
+      "title": "3D Mango 001",
+      "author": "ambientCG",
+      "source_url": "https://ambientcg.com/view?id=3DMango001",
+      "license": "CC0 1.0",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "scan_evidence": "The publisher lists its creation method as 3D Photogrammetry.",
+      "target_long_axis_m_if_unscaled": 0.12,
+      "training_data_permission": "allowed_by_cc0",
+      "downloads": {
+        "native": {
+          "filename": "3DMango001_HQ-2K-JPG.zip",
+          "endpoint": "https://ambientcg.com/get?file=3DMango001_HQ-2K-JPG.zip",
+          "bytes": 30299471,
+          "sha256": "e49eaa00c8824d70205d2f085a7f4d13916c00011d99eab6b0d212f2b3f69303"
+        },
+        "compatible": {
+          "filename": "3DMango001_SQ-1K-JPG.zip",
+          "endpoint": "https://ambientcg.com/get?file=3DMango001_SQ-1K-JPG.zip",
+          "bytes": 5063026,
+          "sha256": "bcc07a6772f723da423e0fa30f313cb4ba72faf0dd58061be1f1eb64af30d0ec"
+        }
+      },
+      "simulation_length_m": 0.13
+    },
+    {
+      "id": "mango_scan_002",
+      "title": "Mango Scanned Green",
+      "author": "REAL SCANS",
+      "source_url": "https://www.blendkit.com/asset-gallery-detail/9ed5804e-a948-4c2e-b9bf-b5c8fdd97d44/",
+      "release_id": "1972a9fd-313f-4061-86d3-c20988d8b705",
+      "license": "Blendkit Royalty Free",
+      "license_url": "https://www.blendkit.com/docs/licenses/",
+      "scan_evidence": "Uploader describes a 3D scan of an unripe green mango with natural skin. The processed source is a retopology of this author's scan.",
+      "target_long_axis_m_if_unscaled": 0.125,
+      "training_data_permission": "unconfirmed_under_platform_terms",
+      "download_method": "official Blendkit anonymous Free download",
+      "downloads": {
+        "blend": {
+          "endpoint": "https://www.blenderkit.com/api/v1/downloads/054cce82-a6e8-4ea8-b7a5-582ddd24e4f3/",
+          "filename": "blend_df18c98c-4dc0-4486-bb0d-0d500e65ecd9.blend",
+          "bytes": 14730856,
+          "sha256": "2a0d0f25c915b85393fbef0eddccb2b1a7965ceb6987c4db37a1fbeb576ae833"
+        },
+        "gltf": {
+          "endpoint": "https://www.blenderkit.com/api/v1/downloads/172515de-2fd7-4d8c-9c99-d145ccdfe24a/",
+          "filename": "gltf_b9206357-8e91-4d9d-ba95-d76ed2b7bb90.glb",
+          "bytes": 801380,
+          "sha256": "461075f73066d7fc8536ec0fb73ad6e8409ae91f6897fb273ce8ceea8d427b3c"
+        }
+      },
+      "convex_x_sections": 5
+    },
+    {
+      "id": "mango_scan_003",
+      "title": "Mango Fruit Scan",
+      "author": "GL3D Gabriela Linhares",
+      "source_url": "https://www.blendkit.com/asset-gallery-detail/ba500133-ed84-4e43-b1d5-249525169672/",
+      "release_id": "906d830a-939d-4507-a04e-733231f70c61",
+      "license": "Blendkit Royalty Free",
+      "license_url": "https://www.blendkit.com/docs/licenses/",
+      "scan_evidence": "The scanning artist describes a high-poly 3D scan of a ripe mango; the published mesh name includes a distinct capture identifier.",
+      "target_long_axis_m_if_unscaled": 0.115,
+      "training_data_permission": "unconfirmed_under_platform_terms",
+      "download_method": "official Blendkit anonymous Free download",
+      "downloads": {
+        "blend": {
+          "endpoint": "https://www.blenderkit.com/api/v1/downloads/25d10373-8e1e-4205-8b2e-952d246cf7c0/",
+          "filename": "blend_ea83ca8b-9974-40a9-a493-f659733f8d29.blend",
+          "bytes": 3809130,
+          "sha256": "3464d77f75361de6cdf9d1692785592da27051e538e3efe3d6ef3a0068ae20b1"
+        },
+        "gltf": {
+          "endpoint": "https://www.blenderkit.com/api/v1/downloads/d5e97fda-1ae1-4905-9a11-9008724ffbe2/",
+          "filename": "gltf_c7a9751b-54e2-41af-9a81-9969eb15970b.glb",
+          "bytes": 582220,
+          "sha256": "300534eb39d0b429ca955f5aeca5e3607c59c2d9c88ca9feb67480805dc9279c"
+        }
+      }
+    },
+    {
+      "id": "mango_scan_004",
+      "title": "Mango01",
+      "author": "V Vanski",
+      "source_url": "https://www.blendkit.com/asset-gallery-detail/b3b51e53-66ba-4ecc-9aad-fb5e26b687ef/",
+      "release_id": "6a1daf5b-8929-4943-beb8-cc5cd2067e89",
+      "license": "Blendkit Royalty Free",
+      "license_url": "https://www.blendkit.com/docs/licenses/",
+      "scan_evidence": "Uploader identifies the work as a mango photoscan with 4K texture. The store's compatible GLB includes a baked texture at a smaller resolution.",
+      "target_long_axis_m_if_unscaled": 0.12,
+      "training_data_permission": "unconfirmed_under_platform_terms",
+      "download_method": "official Blendkit anonymous Free download",
+      "downloads": {
+        "blend": {
+          "endpoint": "https://www.blenderkit.com/api/v1/downloads/9fea5d9a-4342-47c6-9f8b-7e1c1384b9bf/",
+          "filename": "blend_f91b1162-9383-4df9-bde3-a48a92b121c3.blend",
+          "bytes": 47210741,
+          "sha256": "c0ba4fad455cc7bad178156b54342483db488f1dceee56e2aa77704562176903"
+        },
+        "gltf": {
+          "endpoint": "https://www.blenderkit.com/api/v1/downloads/81703b51-226c-4076-af79-168c068f941a/",
+          "filename": "gltf_319115d4-6618-4a24-b4e5-fa2ca2d61e92.glb",
+          "bytes": 231076,
+          "sha256": "04385049daaa82b48cde3f1d5b626a7694e04648c73b4dd6470a4b47812b655b"
+        }
+      }
+    }
+  ]
+}
