@@ -1,0 +1,97 @@
+{
+  "v2_reference": "configs/experiments/wrench_v2.json",
+  "reflex": {
+    "period_s": 0.004,
+    "position_gain": 0.6,
+    "position_close_rate": 0.24,
+    "options": {
+      "max_reserve_n": 0.42,
+      "fixed_reserve_n": 0.14,
+      "enter_risk": 0.48,
+      "exit_risk": 0.25,
+      "enter_dwell_s": 0.008,
+      "min_active_s": 0.1,
+      "max_active_s": 0.26,
+      "clear_dwell_s": 0.04,
+      "loss_dwell_s": 0.064,
+      "up_n_s": 25.0,
+      "down_n_s": 3.0,
+      "filter_s": 0.006,
+      "baseline_s": 0.24,
+      "contact_floor_n": 0.065,
+      "confidence_floor": 0.25,
+      "room_scale": 0.045,
+      "moment_arm_m": 0.04,
+      "balance_weight": 0.3
+    }
+  },
+  "development": {
+    "seed": 170210,
+    "trials": 2,
+    "conditions": [
+      "standard",
+      "pulse_050"
+    ],
+    "fruits": [
+      "apple",
+      "tomato"
+    ],
+    "strategies": [
+      "ours_v2",
+      "ours_v3"
+    ]
+  },
+  "core": {
+    "seed": 170310,
+    "trials": 3,
+    "conditions": [
+      "standard",
+      "pulse_025",
+      "pulse_035",
+      "pulse_45x",
+      "pulse_050"
+    ],
+    "fruits": [
+      "apple",
+      "tomato"
+    ],
+    "strategies": [
+      "repaired",
+      "ours_v1",
+      "ours_v2",
+      "ours_v3"
+    ]
+  },
+  "v3_ablation": {
+    "seed": 170310,
+    "trials": 3,
+    "conditions": [
+      "pulse_050"
+    ],
+    "fruits": [
+      "apple",
+      "tomato"
+    ],
+    "strategies": [
+      "v3_no_reflex",
+      "v3_no_reserve",
+      "v3_no_coord"
+    ]
+  },
+  "v2_ablation": {
+    "seed": 170310,
+    "trials": 3,
+    "conditions": [
+      "standard"
+    ],
+    "fruits": [
+      "apple",
+      "tomato"
+    ],
+    "strategies": [
+      "v2_no_peak",
+      "v2_no_unload",
+      "v2_no_both"
+    ]
+  }
+}
