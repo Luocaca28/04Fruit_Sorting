@@ -337,7 +337,7 @@ class ScanGrasp(HoldScene):
         supported_s = 0.
         for _ in range(round(2.6/self.dt)):
             self.adjust_support_height(offset)
-            self.tick(grasp_pose, offset)
+            self.tick(self.seating_hand(hand, grasp_pose), offset)
             if self.trace[-1]["ball_table_normal_n"] >= .94*self.initial_weight and self.table_supported():
                 supported_s += self.dt
             else:
@@ -346,6 +346,9 @@ class ScanGrasp(HoldScene):
                 self.seated_offset = offset.copy()
                 return
         raise RuntimeError("Tactile placement did not transfer the estimated fruit weight to the table")
+
+    def seating_hand(self, hand, captured):
+        return captured
 
     def adjust_support_height(self, offset):
         error = 1.04*self.initial_weight-self.trace[-1]["ball_table_normal_n"]

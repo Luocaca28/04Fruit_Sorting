@@ -4,8 +4,7 @@ import numpy as np
 
 from adaptive_grasp import AdaptiveBench
 from day7_grasp import PROTOCOL, FixedGrasp
-from grasp_roll_v2 import TRIGGER, ease
-from grasp_humanlike import V2_SUPPORT_TARGETS
+from grasp_roll_v2 import TRIGGER, ease, home_data, mujoco
 from multifinger_scene import InstrumentedContacts
 from day9_system import load
 
@@ -27,7 +26,7 @@ class MangoContacts(InstrumentedContacts):
             if override is not None and self.state in {"LIFT", "HOLD", "TRANSPORT"}:
                 nominal = override
             if self.state == "PLACE":
-                nominal = np.maximum(nominal, V2_SUPPORT_TARGETS)
+                nominal = np.maximum(nominal, self.placement_force_floor())
             age = np.where(np.isfinite(self.first), np.maximum(0., self.data.time - self.first), 0.)
             target = np.array([TRIGGER + ease(t / .85) * (goal - TRIGGER)
                                for t, goal in zip(age, nominal)])
@@ -72,6 +71,20 @@ class MangoCollaborative:
         return self.hand_pose(self.progress) + ease((self.data.time - self.wrap_start) / .75) * self.spread
 
 
+class MangoWrench:
+    def seating_hand(self, hand, captured):
+        if self.multifinger.targets is None:
+            return super().seating_hand(hand, captured)
+        return hand(1.)
+
+    def wrap_hand(self):
+        before = self.progress.copy()
+        command = super().wrap_hand()
+        if self.multifinger.targets is None:
+            return command
+        return self.limit_seating_load(before, command)
+
+
 class MangoMultifingerBench(AdaptiveBench):
     def __init__(self, *args, method, options):
         self.method = method
@@ -79,10 +92,37 @@ class MangoMultifingerBench(AdaptiveBench):
         self.condition = {}
         self.protocol = load(PROTOCOL)
         super().__init__(*args)
+        if options.get("model_condition"):
+            from wrench_challenges import scale_grasp_contacts
+
+            fruit_geoms = [geom for geoms in self.fruit_geom_ids.values() for geom in geoms]
+            if scale_grasp_contacts(self.scene, self.model, fruit_geoms, self.pads, options["model_condition"]):
+                self.model = mujoco.MjModel.from_xml_path(str(self.scene))
+                self.data = home_data(self.model)
 
     def grasp_type(self, body):
         inherited = super().grasp_type(body)
-        if self.method == "baseline":
+        if self.method.startswith(("ours_v2", "v2_no_")):
+            from wrench_grasp_scene import WrenchScene
+
+            if self.method == "v2_no_geometry":
+                class Grasp(MangoWrench, WrenchScene, MangoCollaborative, MangoContacts, inherited):
+                    pass
+            else:
+                from wrench_mango_geometry import MangoWrenchGeometry
+
+                class Grasp(MangoWrenchGeometry, MangoWrench, WrenchScene, MangoCollaborative, MangoContacts, inherited):
+                    pass
+        elif "wrench" in self.multifinger_options:
+            from wrench_grasp_scene import WrenchDiagnostics
+
+            if self.method == "ours_v1":
+                class Grasp(WrenchDiagnostics, MangoCollaborative, MangoContacts, inherited):
+                    pass
+            else:
+                class Grasp(WrenchDiagnostics, MangoContacts, inherited):
+                    pass
+        elif self.method == "baseline":
             class Grasp(MangoContacts, FixedGrasp, inherited):
                 pass
         elif self.method == "ours_v1":

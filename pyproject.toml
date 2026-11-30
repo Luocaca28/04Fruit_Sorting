@@ -8,11 +8,11 @@ version = "0.1.0"
 description = "MuJoCo-based fruit sorting experiments"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["mujoco==3.3.7", "numpy", "Pillow", "matplotlib"]
+dependencies = ["mujoco==3.3.7", "numpy", "Pillow", "matplotlib", "scipy"]
 
 [project.optional-dependencies]
 vision = ["opencv-python-headless==4.12.0.88"]
-mango = ["opencv-python-headless==4.12.0.88", "scipy", "trimesh"]
+mango = ["opencv-python-headless==4.12.0.88", "trimesh"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

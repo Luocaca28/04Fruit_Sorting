@@ -213,7 +213,7 @@ def _contact_predictions(grasp, pre, surface):
     return results
 
 
-def _path_check(grasp, hover, progress):
+def _path_check(grasp, hover, progress, geometry_upgrade=None):
     # Open approach, staggered preshape, lift, carry, lower. The estimated target
     # translates with the wrist for loaded segments; it does not use the live body's pose.
     lift, move, seat = grasp.travel_offsets()
@@ -232,6 +232,7 @@ def _path_check(grasp, hover, progress):
     margin = np.inf
     table = np.inf
     nonpad = np.inf
+    palm = np.inf
     self_penetration = 0.
     stop = None
     count = 0
@@ -248,6 +249,10 @@ def _path_check(grasp, hover, progress):
             table = min(table, min(geom_bottom(model, data, int(geom)) for geom in grasp.hand_colliders)-grasp.top)
             # A positive clearance comes from the proxy, not the archived truth mesh.
             nonpad = min(nonpad, min(grasp.pose_gaps(data, grasp.adaptive_nonpad)))
+            if geometry_upgrade is not None:
+                checked_at = perf_counter()
+                palm = min(palm, geometry_upgrade.certified_palm_gap())
+                geometry_upgrade.geometry_wall_s += perf_counter() - checked_at
             mujoco.mj_collision(model, data)
             for pair in data.contact:
                 a, b = map(int, pair.geom)
@@ -265,12 +270,15 @@ def _path_check(grasp, hover, progress):
             break
     # Sampled geometry checks reject arm/workcell collisions. A small nonpad
     # clearance is ranked and retained for the on-contact live safety gates.
-    return dict(passed=bool(not stop and table >= -.0005 and nonpad >= -.0015),
-                failure=stop or ("hand intersects table" if table < -.0005 else
-                                 "nonpad intersects RGB-D proxy" if nonpad < -.0015 else None),
-                min_arm_joint_margin_rad=float(margin), min_hand_table_gap_m=float(table),
-                min_nonpad_proxy_gap_m=float(nonpad), max_hand_self_penetration_m=self_penetration,
-                checked_waypoints=count)
+    result = dict(passed=bool(not stop and table >= -.0005 and nonpad >= -.0015),
+                  failure=stop or ("hand intersects table" if table < -.0005 else
+                                   "nonpad intersects RGB-D proxy" if nonpad < -.0015 else None),
+                  min_arm_joint_margin_rad=float(margin), min_hand_table_gap_m=float(table),
+                  min_nonpad_proxy_gap_m=float(nonpad), max_hand_self_penetration_m=self_penetration,
+                  checked_waypoints=count)
+    if geometry_upgrade is not None:
+        result["min_certified_palm_proxy_gap_m"] = float(palm)
+    return result
 
 
 def _prepare(grasp, observation, surface):
@@ -394,7 +402,7 @@ DEFAULTS = dict(max_yaw_delta_deg=32., calibrated_prior_weight=2.1, friction_mu=
                 preferred_candidate=None)
 
 
-def plan_adaptive(grasp, observation, cloud, settings=None):
+def plan_adaptive(grasp, observation, cloud, settings=None, *, geometry_upgrade=None):
     """Select a pose using observed geometry and the previously calibrated hand model."""
     start = perf_counter()
     settings = {**DEFAULTS, **(settings or {})}
@@ -408,9 +416,11 @@ def plan_adaptive(grasp, observation, cloud, settings=None):
     # Equivalent ellipsoid mass is a visual estimation proxy, not a mass edit.
     weight = float(4*np.pi/3*np.prod(grasp.target.axes_m)*settings["nominal_density_kg_m3"]*9.81)
     options = _prior_variants(grasp, surface, settings)[:int(settings["max_candidates"])]
+    initial_option_count = len(options)
     candidates = []
     for name, bias, angles, thumb in options:
         started = perf_counter()
+        extra_wall_before = geometry_upgrade.geometry_wall_s if geometry_upgrade is not None else 0.
         row = dict(id=name, bias_m=bias.tolist(), rotation_delta_deg=angles,
                    thumb_cmc_bias_rad=thumb, executable=False, contacts=[], failure=None)
         try:
@@ -432,7 +442,7 @@ def plan_adaptive(grasp, observation, cloud, settings=None):
             try:
                 hover, hover_info = grasp.plan_hover()
                 row["hover"] = hover_info
-                geometry = _path_check(grasp, hover, pre)
+                geometry = _path_check(grasp, hover, pre, geometry_upgrade)
             except RuntimeError as exc:
                 geometry = dict(passed=False, failure=str(exc), checked_waypoints=0)
             row["path"] = geometry
@@ -443,10 +453,17 @@ def plan_adaptive(grasp, observation, cloud, settings=None):
                                      and quality["opposing_digit_count"] >= 1)
             row["failure"] = (geometry["failure"] if not geometry["passed"] else
                               "insufficient predicted opposition or five-pad reach" if not row["executable"] else None)
+            if geometry_upgrade is not None:
+                geometry_upgrade.evaluate_wrench_geometry(row, surface, pre)
         except RuntimeError as exc:
             row["failure"] = str(exc)
         row["evaluation_s"] = perf_counter()-started
         candidates.append(row)
+        if geometry_upgrade is not None and len(candidates) > initial_option_count:
+            geometry_upgrade.geometry_wall_s = extra_wall_before + row["evaluation_s"]
+        if (geometry_upgrade is not None and len(candidates) == initial_option_count
+                and not settings["preferred_candidate"] and not any(item["executable"] for item in candidates)):
+            options.extend(geometry_upgrade.wrench_replan_variants(options))
     executable = [i for i, row in enumerate(candidates) if row["executable"]]
     preferred = settings["preferred_candidate"]
     if preferred:
@@ -463,6 +480,8 @@ def plan_adaptive(grasp, observation, cloud, settings=None):
                   assumed_friction_mu=settings["friction_mu"], assumed_disturbance_nm=settings["disturbance_nm"],
                   nominal_density_kg_m3=settings["nominal_density_kg_m3"], visual_proxy_weight_n=weight,
                   online_planning_time_s=perf_counter()-start, candidates=candidates)
+    if geometry_upgrade is not None:
+        report["pregrasp_replans"] = geometry_upgrade.geometry_replans
     write_json(grasp.folder / "adaptive_candidates.json", report)
     if selected is None:
         raise RuntimeError("D planner found no path- and contact-qualified RGB-D candidate")

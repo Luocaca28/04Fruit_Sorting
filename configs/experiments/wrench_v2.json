@@ -1,0 +1,211 @@
+{
+  "allocation": {
+    "sample_period_s": 0.01,
+    "allocation_period_s": 0.02,
+    "target_slew_n_s": 1.2,
+    "contact_dwell_s": 0.06,
+    "contact_loss_dwell_s": 0.055,
+    "retained_force_fraction": 0.92,
+    "max_release_n": 0.1,
+    "active_n": 0.18,
+    "minimum_initial_pads": 5,
+    "common_pad_cap_n": 1.95,
+    "preload_n": 0.24,
+    "friction_prior": 0.75,
+    "support_factor": 1.28,
+    "slip_reserve_n": 0.16,
+    "infeasible_dwell_s": 0.16
+  },
+  "risk_proxy_threshold_n": 1.5,
+  "conditions": {
+    "standard": {},
+    "pulse_025": {
+      "pulse": {
+        "during": "TRANSPORT",
+        "after_s": 0.55,
+        "duration_s": 0.18,
+        "force_world_n": [
+          0.0,
+          -0.25,
+          0.0
+        ]
+      }
+    },
+    "pulse_035": {
+      "pulse": {
+        "during": "TRANSPORT",
+        "after_s": 0.55,
+        "duration_s": 0.18,
+        "force_world_n": [
+          0.0,
+          -0.35,
+          0.0
+        ]
+      }
+    },
+    "pulse_45x": {
+      "pulse": {
+        "during": "TRANSPORT",
+        "after_s": 0.55,
+        "duration_s": 0.18,
+        "force_world_n": [
+          0.45,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "friction_085": {
+      "model": {
+        "sliding_scale": 0.85
+      }
+    },
+    "friction_070": {
+      "model": {
+        "sliding_scale": 0.7
+      }
+    },
+    "soft_contact": {
+      "model": {
+        "compliance_time_scale": 1.5
+      }
+    },
+    "asymmetric_contact": {
+      "model": {
+        "digit_sliding_scale": {
+          "thumb": 0.55,
+          "ring": 0.75
+        }
+      }
+    },
+    "mango_002": {
+      "mango": {
+        "case": "scan002_thin_fixture",
+        "yaw_delta_deg": 0
+      }
+    },
+    "mango_003": {
+      "mango": {
+        "case": "scan003_boundary",
+        "yaw_delta_deg": 0
+      }
+    },
+    "mango_004_pose": {
+      "mango": {
+        "case": "scan004_nominal",
+        "yaw_delta_deg": 4.0
+      }
+    },
+    "pulse_050": {
+      "pulse": {
+        "during": "TRANSPORT",
+        "after_s": 0.55,
+        "duration_s": 0.18,
+        "force_world_n": [
+          0.0,
+          -0.5,
+          0.0
+        ]
+      }
+    }
+  },
+  "mango": {
+    "config": "configs/fruits/mango/adaptive_grasp.json",
+    "case": "scan004_nominal",
+    "xy_jitter_m": [
+      0.003,
+      0.002
+    ]
+  },
+  "wrench": {
+    "allocation_period_s": 0.05,
+    "minimum_confidence": 0.28,
+    "point_floor_n": 0.025,
+    "headroom_progress": 0.024,
+    "slew_up_n_s": 1.2,
+    "slew_down_n_s": 0.85,
+    "retained_force_fraction": 0.93,
+    "max_release_n": 0.1,
+    "placed_relief_fraction": 0.36,
+    "friction_reserve_fraction": 0.08,
+    "moment_arm_m": 0.04,
+    "seat_support_fraction": 0.035,
+    "seat_tracking_band_n": 0.045,
+    "seat_open_rate": 0.16,
+    "seat_relief_gain": 0.5,
+    "optimizer": {
+      "effort": 0.3,
+      "peak": 5.0,
+      "smooth": 0.35,
+      "force_weight": 22.0,
+      "torque_weight": 7.0
+    },
+    "quiet_headroom_n": 0.07,
+    "risk_headroom_n": 0.22,
+    "seat_ramp_s": 0.22,
+    "seat_preload_relief_fraction": 0.09
+  },
+  "geometry": {
+    "enabled": true
+  },
+  "default_conditions": [
+    "standard"
+  ],
+  "formal_protocol": {
+    "development_seeds": [
+      170110,
+      170111,
+      170001,
+      112617
+    ],
+    "test_seeds": [
+      170210,
+      170211
+    ],
+    "strategies": [
+      "repaired",
+      "ours_v1",
+      "ours_v2"
+    ],
+    "batches": {
+      "standard": {
+        "fruits": [
+          "apple",
+          "orange",
+          "tomato",
+          "mango"
+        ],
+        "conditions": [
+          "standard"
+        ]
+      },
+      "challenge": {
+        "fruits": [
+          "apple",
+          "tomato",
+          "mango"
+        ],
+        "conditions": [
+          "pulse_025",
+          "pulse_035",
+          "pulse_050",
+          "pulse_45x",
+          "friction_085",
+          "friction_070"
+        ]
+      },
+      "geometry": {
+        "fruits": [
+          "mango"
+        ],
+        "conditions": [
+          "mango_002",
+          "mango_003",
+          "mango_004_pose"
+        ]
+      }
+    },
+    "selection": "Retain reference pulse, intermediate pulse, severe transition, orthogonal direction, and both friction levels. Keep all test outcomes.",
+    "ablations_seed": 170210
+  }
+}

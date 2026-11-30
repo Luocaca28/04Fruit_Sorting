@@ -139,6 +139,9 @@ class HumanlikeGrasp(V2Grasp):
     def feedback_xy_shift(self):
         return self.data.xpos[self.fruit, :2]-self.start_ball[:2]
 
+    def placement_force_floor(self):
+        return V2_SUPPORT_TARGETS
+
     def wrap_hand(self, max_closing_rate=.17, max_progress=.24):
         c = self.cfg
         age = self.data.time-self.wrap_start
@@ -159,7 +162,7 @@ class HumanlikeGrasp(V2Grasp):
             else:
                 contact_age = max(0., self.data.time-self.first[i])
                 fraction = ease(contact_age/.85)
-                desired = (max(c["nominal_normal_n"][i], V2_SUPPORT_TARGETS[i])
+                desired = (max(c["nominal_normal_n"][i], self.placement_force_floor()[i])
                            if self.state == "PLACE" else c["nominal_normal_n"][i])
                 target = TRIGGER+fraction*(desired-TRIGGER)
                 if active < 3:

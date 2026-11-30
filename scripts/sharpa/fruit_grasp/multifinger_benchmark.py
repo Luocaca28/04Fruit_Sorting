@@ -23,6 +23,7 @@ from tactile_benchmark_v2 import OPTIONS, STRATEGIES as V2_MODES
 
 SUITE = PROJECT / "configs/experiments/adaptive_multifinger.json"
 STRATEGIES = ("baseline", "original", "repaired", "ours_v1")
+WRENCH_STRATEGIES = ("ours_v2", "v2_no_wrench", "v2_no_peak", "v2_no_geometry")
 FRUITS = (*catalog(), "mango")
 
 
@@ -119,12 +120,22 @@ def calibrate_metrics(folder, raw_path, proxy_threshold):
 
 def run_trial(root, suite, protocol, v2, condition, fruit, seed, strategy):
     folder = root / condition / fruit / strategy / f"seed_{seed}"
-    settings = {"allocation": suite["allocation"], "disturbance": suite["conditions"][condition]}
+    challenge = suite["conditions"][condition]
+    settings = {"allocation": suite["allocation"], "disturbance": challenge.get("pulse", challenge)
+                if "wrench" not in suite else challenge.get("pulse", {})}
+    if "wrench" in suite:
+        settings.update(wrench=suite["wrench"], method=strategy, geometry=suite.get("geometry", {}),
+                        model_condition=challenge.get("model", {}))
     if fruit == "mango":
-        row, trace_folder, scene_xml, initial_target = mango_trial(folder, settings, suite["mango"], seed, strategy)
+        mango_options = {**suite["mango"], **challenge.get("mango", {})}
+        row, trace_folder, scene_xml, initial_target = mango_trial(folder, settings, mango_options, seed, strategy)
         raw = trace_folder / "trajectory.csv"
     else:
         scene = {"repaired": RoundRepaired, "ours_v1": RoundCollaborative}.get(strategy, RoundOriginal)
+        if "wrench" in settings:
+            from wrench_grasp_scene import RoundWrench, RoundWrenchRepaired, RoundWrenchV1
+
+            scene = {"repaired": RoundWrenchRepaired, "ours_v1": RoundWrenchV1}.get(strategy, RoundWrench)
         mode = "baseline" if strategy == "baseline" else "adaptive"
         options = {**protocol, "multifinger": settings, "v2_options": v2, "v2_modules": V2_MODES["v2"]}
         row = run_case(folder, options, fruit, mode, seed, scene_type=scene,
@@ -134,6 +145,10 @@ def run_trial(root, suite, protocol, v2, condition, fruit, seed, strategy):
         scene_xml = folder / "grasp.xml"
         initial_target = folder / "target_input.json"
     row.update(calibrate_metrics(trace_folder, raw, suite["risk_proxy_threshold_n"]))
+    if "wrench" in settings:
+        from wrench_metrics import wrench_metrics
+
+        row.update(wrench_metrics(trace_folder, folder, raw, row))
     if scene_xml.is_file():
         row["scene_sha256"] = model_digest(scene_xml)
     if initial_target.is_file():
@@ -156,9 +171,10 @@ def mango_trial(folder, settings, options, seed, strategy):
     case = next(case for case in suite["cases"] if case["id"] == case_id)
     if "reference_scene" in options:
         case = {**case, "reference_scene": options["reference_scene"]}
+    case = {**case, "yaw_deg": case["yaw_deg"] + options.get("yaw_delta_deg", 0.)}
     nominal = make_config(suite, case)["initial_scene"][0]["xy_m"]
     xy = np.asarray(nominal) + np.random.default_rng(seed).uniform(-1., 1., 2) * options["xy_jitter_m"]
-    mode = "D" if strategy in {"repaired", "ours_v1"} else "B"
+    mode = "D" if strategy in {"repaired", "ours_v1", *WRENCH_STRATEGIES} else "B"
     folder.mkdir(parents=True, exist_ok=False)
     nested = folder / case_id / mode
     execute(folder, cfg, case_id, mode, case_overrides={**case, "seed": seed, "xy_m": xy.tolist()},
@@ -171,7 +187,8 @@ def mango_trial(folder, settings, options, seed, strategy):
                failure_reason=outcome["error"], success=outcome["passed"],
                grasp_success=metrics.get("hold", {}).get("passed", False),
                transport_success=metrics.get("transport_passed", False),
-               recoveries=0, initial_x_m=float(xy[0]), initial_y_m=float(xy[1]))
+               recoveries=0, initial_x_m=float(xy[0]), initial_y_m=float(xy[1]),
+               mango_case=case_id, mango_specimen=case["specimen"])
     return row, trace_folder, nested / "scene.xml", nested / "scans/scan_01/decisions.json"
 
 
@@ -200,7 +217,7 @@ def main():
     parser.add_argument("--v2-options", type=Path, default=OPTIONS)
     parser.add_argument("--mango-reference-scene", type=Path, help="Optional prebuilt MJCF reference")
     parser.add_argument("--fruits", choices=FRUITS, nargs="+", default=FRUITS)
-    parser.add_argument("--strategies", choices=STRATEGIES, nargs="+", default=STRATEGIES)
+    parser.add_argument("--strategies", choices=STRATEGIES + WRENCH_STRATEGIES, nargs="+")
     parser.add_argument("--conditions", nargs="+")
     parser.add_argument("--seed", type=int, default=112610)
     parser.add_argument("--trials", type=int, default=3)
@@ -209,9 +226,20 @@ def main():
     suite, protocol, v2 = (json.loads(path.read_text()) for path in (args.suite, args.config, args.v2_options))
     if args.mango_reference_scene:
         suite["mango"]["reference_scene"] = str(args.mango_reference_scene.resolve(strict=True))
-    conditions = args.conditions or list(suite["conditions"])
+    if "wrench" in suite:
+        args.strategies = args.strategies or ["repaired", "ours_v1", "ours_v2"]
+        if set(args.strategies) - {"repaired", "ours_v1", *WRENCH_STRATEGIES}:
+            parser.error("The wrench suite compares Repaired and collaborative strategies")
+    else:
+        args.strategies = args.strategies or STRATEGIES
+        if set(args.strategies) & set(WRENCH_STRATEGIES):
+            parser.error("V2 strategies require the wrench suite")
+    conditions = args.conditions or suite.get("default_conditions", list(suite["conditions"]))
     if set(conditions) - suite["conditions"].keys() or min(args.trials, args.jobs) < 1 or args.seed < 0:
         parser.error("Select known conditions, a nonnegative seed and positive trials and jobs")
+    if set(args.fruits) != {"mango"} and ("v2_no_geometry" in args.strategies
+            or any(suite["conditions"][condition].get("mango") for condition in conditions)):
+        parser.error("Scan geometry conditions and the geometry ablation require --fruits mango")
     if any(len(values) != len(set(values)) for values in (conditions, args.fruits, args.strategies)):
         parser.error("Duplicate condition, fruit or strategy")
     root = args.output.resolve()
@@ -225,6 +253,15 @@ def main():
         *(PROJECT / "src/fruit_sorting/control" / name for name in ("adaptive_grasp_controller.py", "force_allocator.py")),
         *(PROJECT / "src/fruit_sorting/sensing" / name for name in
           ("contact_estimator.py", "slip_estimator.py", "contact_properties.py")))
+    if "wrench" in suite:
+        paths += tuple(PROJECT / name for name in (
+            "src/fruit_sorting/control/grasp_geometry.py", "src/fruit_sorting/control/wrench_allocator.py",
+            "src/fruit_sorting/control/wrench_grasp_controller.py",
+            "scripts/sharpa/fruit_grasp/wrench_grasp_scene.py", "scripts/sharpa/fruit_grasp/wrench_challenges.py",
+            "scripts/sharpa/fruit_grasp/wrench_metrics.py",
+            "scripts/sharpa/fruit_grasp/grasp_humanlike.py", "scripts/sharpa/mango/wrench_mango_geometry.py",
+            "scripts/sharpa/mango/adaptive_planner.py", "scripts/sharpa/mango/single_scan_grasp.py")
+                       if (PROJECT / name).is_file())
     save_json(root / "experiment_config.json", dict(suite=suite, protocol=protocol, v2_options=v2,
               fruits=args.fruits, seeds=list(seeds), strategies=args.strategies, conditions=conditions,
               command=sys.argv, python=sys.version, mujoco=mujoco.__version__, numpy=np.__version__,
