@@ -1,0 +1,16 @@
+{
+  "name": "Fruit Sorting",
+  "image": "lunaforge/fruit-sorting:env-v1",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  "runArgs": ["--platform=linux/amd64"],
+  "remoteUser": "fruit",
+  "updateRemoteUserUID": true,
+  "postCreateCommand": "test -f outputs/sharpa/panda_sharpa.xml || python scripts/sharpa/build_panda_sharpa.py",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": {"python.defaultInterpreterPath": "/usr/local/bin/python"}
+    }
+  }
+}
