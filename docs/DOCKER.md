@@ -94,6 +94,10 @@ docker tag "$image" lunaforge/fruit-sorting:env-latest
 发布者确认目标为 `env`，在终端完成 `docker login -u lunaforge`，并在提示中输入有写权限的 Docker Hub 访问令牌。个人令牌只经终端或凭据管理器交给客户端。用远程清单和拉取测试验证两个标签。 [Docker 登录](https://docs.docker.com/reference/cli/docker/login/) · [Docker Hub 访问令牌](https://docs.docker.com/security/access-tokens/personal-access-tokens/)
 
 ```bash
+set -e
+test "$(docker image inspect lunaforge/fruit-sorting:env-v1 --format '{{index .Config.Labels "io.fruit-sorting.target"}}')" = env
+test "$(docker image inspect lunaforge/fruit-sorting:env-v1 --format '{{.Id}}')" = \
+     "$(docker image inspect lunaforge/fruit-sorting:env-latest --format '{{.Id}}')"
 docker push lunaforge/fruit-sorting:env-v1
 docker push lunaforge/fruit-sorting:env-latest
 docker buildx imagetools inspect lunaforge/fruit-sorting:env-v1
@@ -103,12 +107,15 @@ docker pull --platform linux/amd64 lunaforge/fruit-sorting:env-v1
 
 ### Windows Docker Desktop 中转
 
-当服务器 Docker daemon 的 DNS 或代理不可用时，将已审计的 `fruit-sorting-env.tar.gz` 和 `env-archive.sha256` 拷到 Windows。启动 Docker Desktop 的 Linux 容器，在 PowerShell 中执行：
+当服务器 Docker daemon 的 DNS 或代理不可用时，将已审计的 `fruit-sorting-env.tar.gz` 和 `env-archive.sha256` 拷到 Windows。自行导出时用 `docker save lunaforge/fruit-sorting:env-v1 lunaforge/fruit-sorting:env-latest | gzip > fruit-sorting-env.tar.gz` 保留两个标签。启动 Docker Desktop 的 Linux 容器，在 PowerShell 中执行：
 
 ```powershell
 Get-FileHash .\fruit-sorting-env.tar.gz -Algorithm SHA256
 docker load -i .\fruit-sorting-env.tar.gz
-docker image inspect lunaforge/fruit-sorting:env-v1
+$target = docker image inspect lunaforge/fruit-sorting:env-v1 --format '{{index .Config.Labels "io.fruit-sorting.target"}}'
+$versionId = docker image inspect lunaforge/fruit-sorting:env-v1 --format '{{.Id}}'
+$latestId = docker image inspect lunaforge/fruit-sorting:env-latest --format '{{.Id}}'
+if ($target -ne 'env' -or $versionId -ne $latestId) { throw '镜像标签核验失败' }
 docker login -u lunaforge
 docker push lunaforge/fruit-sorting:env-v1
 docker push lunaforge/fruit-sorting:env-latest
@@ -127,10 +134,14 @@ revision=$(git rev-parse HEAD)
 menagerie=$(git -C mujoco_menagerie rev-parse HEAD)
 state=clean
 if [ -n "$(git status --porcelain)" ]; then state=worktree; fi
-release="fruit-sorting:release-0.1.0-${revision:0:12}"
+local_build="fruit-sorting:release-build-${revision:0:12}"
 docker buildx build --target release --load --platform linux/amd64 \
   --build-arg GIT_SHA="$revision" --build-arg MENAGERIE_SHA="$menagerie" \
-  --build-arg SOURCE_STATE="$state" -t "$release" .
+  --build-arg SOURCE_STATE="$state" -t "$local_build" .
+snapshot=$(docker run --rm --network none "$local_build" \
+  cat /usr/local/share/fruit-sorting/source.sha256)
+release="fruit-sorting:release-0.1.0-${revision:0:12}-${snapshot:0:12}"
+docker tag "$local_build" "$release"
 docker run --rm --network none "$release" \
   python -m pytest -q -p no:cacheprovider tests scripts/sharpa
 ```
@@ -143,6 +154,7 @@ docker run --rm --network none "$release" \
 
 ```bash
 image=lunaforge/fruit-sorting:env-v1
+mkdir -p outputs
 results=$(mktemp -d "$PWD/outputs/docker-day6.XXXXXX")
 docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
   --mount "type=bind,src=$PWD,dst=/workspace,readonly" \
@@ -156,6 +168,7 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
 Day 6 从 `configs/fruits/mango/day6_continuous.json` 读取历史参考场景，并使用 003/004 扫描。保留工作区结构和相同的容器挂载路径可加载结果 XML。可在同一容器命令中运行 `python scripts/sharpa/mango/continuous_replay.py /results/day6 --ffmpeg /usr/bin/ffmpeg --fps 15` 生成回放。
 
 ```bash
+mkdir -p outputs
 results=$(mktemp -d "$PWD/outputs/docker-gwgp.XXXXXX")
 docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
   --mount "type=bind,src=$PWD,dst=/workspace,readonly" \
