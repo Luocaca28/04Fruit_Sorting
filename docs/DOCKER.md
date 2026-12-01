@@ -1,6 +1,6 @@
 # 水果分拣系统的团队开发与发布
 
-日常交接从 [快速开始](../README_QUICKSTART.md) 恢复 Git bundle、模型包和运行镜像。`lunaforge/fruit-sorting:env-v1` 是 Compose 使用的本地标签。仅在远程地址或标签已经获授权并可用时使用下文的 GitHub 和 Docker Hub 发布流程。完整的 `release` 阶段用于本地复现。
+日常交接可从获授权的 GitHub 和 Docker Hub 仓库开始，离线时按 [快速开始](../README_QUICKSTART.md) 恢复 Git bundle、模型包和运行镜像。Compose 和 Dev Container 默认使用 `lunaforge/fruit-sorting:env-v1`。Docker Hub 仓库保持 Private，已获授权的队友可拉取 `env-v1` 或 `env-latest`。完整的 `release` 阶段用于本地复现。
 
 | 构建目标 | 用途 | 内容 |
 | --- | --- | --- |
@@ -11,11 +11,10 @@
 
 ## 1. 首次恢复项目
 
-已获授权访问私有仓库时，在 Bash 或 Windows 的 WSL 终端执行以下命令。输入项目负责人提供的私有仓库 SSH 地址。
+请仓库所有者发送协作者邀请。队友接受邀请后，可在 Bash 或 Windows 的 WSL 终端克隆 `Luocaca28/04Fruit_Sorting`。
 
 ```bash
-read -r -p 'GitHub 私有仓库的 SSH URL: ' repo
-git clone -c core.autocrlf=false "$repo" 04Fruit_Sorting
+git clone -c core.autocrlf=false git@github.com:Luocaca28/04Fruit_Sorting.git 04Fruit_Sorting
 cd 04Fruit_Sorting
 git switch feat/adaptive-multifinger-grasp
 git submodule update --init -- mujoco_menagerie
@@ -24,15 +23,18 @@ git submodule status -- mujoco_menagerie
 
 只需要 Panda 和 Sharpa Wave 两个模型目录时，可按项目复现指南稀疏下载。当前父项目固定的 Menagerie 提交为 `370c43965323c0944b433b202aac5058b5f907a9`。Git 不携带实验输出，按第 7 节恢复需要的参考数据。 [模型稀疏检出](REPRODUCIBILITY.md)
 
-公开环境镜像发布后，在项目根运行：
+在可访问 Docker Hub 的机器上，先请仓库维护者授予访问权限，再用自己的 Docker Hub 账号登录。在项目根运行以下命令。 [Docker Hub 仓库访问管理](https://docs.docker.com/docker-hub/repos/manage/access/)
 
 ```bash
+docker login
 image=lunaforge/fruit-sorting:env-v1
 docker pull --platform linux/amd64 "$image"
 docker run --rm --network none "$image" python -m pip check
 ```
 
 团队复现实验时记录 `docker image inspect "$image" --format '{{json .RepoDigests}}'` 返回的仓库 Digest。保持版本标签和对应 Git 提交一致。
+
+2026-12-01 发布的 `env-v1` 和 `env-latest` 均指向 `sha256:8f830bf7d17a029fa393884d165db446635f8e5671bf6b9cec8fb4b456a43964`。需要锁定同一环境时，可按此 Digest 拉取。 [Docker Hub 标签](https://hub.docker.com/r/lunaforge/fruit-sorting/tags)
 
 ## 2. 启动开发容器和 VS Code
 
@@ -76,7 +78,7 @@ git push -u origin HEAD
 
 已有共享分支更新用 `git pull --ff-only`。出现分叉时先检查 `git log --left-right --oneline HEAD...@{upstream}`，并与分支维护者明确合并方案。项目配置、测试代码、轻量模型和复现文档进入私有仓库。大型测量数据、视频、缓存、模型下载归档和个人凭据留在授权存储中。
 
-## 4. 更新和发布公开环境
+## 4. 更新和发布私有环境镜像
 
 修改环境依赖后，从项目根在 Bash 或 WSL 构建。临时构建目录只包含 Dockerfile 和公开的依赖清单。使用新版本标签先测试，确认可用后更新 `env-latest`，随后在团队分支更新 `compose.yaml` 的运行镜像。
 
@@ -184,5 +186,5 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
 - **找不到组合 XML 或模型网格。** 确认 Menagerie 的两个模型目录和 `assets/`，再运行 `python scripts/sharpa/build_panda_sharpa.py`。
 - **OSMesa 或 DISPLAY 报错。** 用 `ldconfig -p | grep OSMesa` 检查容器运行库。导入 MuJoCo 前设置 `MUJOCO_GL=osmesa` 和 `PYOPENGL_PLATFORM=osmesa`。容器使用自己的 Python 和动态库。
 - **实验文件无法写入或目标目录已存在。** 为每次运行新建父目录，Linux 命令使用宿主机 UID/GID。核对输出挂载是否可写。
-- **公开标签拉取失败。** 核对 Docker Hub 发布状态和仓库命名空间。离线时导入已经审核的 `env` 归档，再按第 2 节使用两枚本地标签。
+- **私有标签拉取失败。** 确认已用获授权的 Docker Hub 账号登录，再核对仓库命名空间和标签。离线时导入已经审核的 `env` 归档，再按第 2 节使用本地标签。
 - **GitHub SSH 直连超时。** 使用已知的 GitHub SSH host key，按官方文档检查 `ssh.github.com:443`。若终端已有代理，配置限定于该连接。 [GitHub SSH 443](https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port)

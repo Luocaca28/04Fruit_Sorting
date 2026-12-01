@@ -31,13 +31,14 @@ docker compose version
 
 核对 `git rev-parse HEAD` 与 `DELIVERY_COMMIT.txt`。若已通过获授权的 Git 服务取得同一提交，可使用交接模型包，或在仓库根执行 `git submodule update --init -- mujoco_menagerie` 获取官方固定版本。
 
-本交付以 `docker load` 为镜像获取方式。`lunaforge/fruit-sorting:env-v1` 是 Compose 使用的本地标签，当前匿名拉取未成功。联网且需从锁定依赖重建时，可在项目根使用已有 Dockerfile 的 `env` 阶段。
+拥有 GitHub 和 Docker Hub 仓库访问权限的队友，也可在有网络的 Linux 或 WSL 终端克隆源码，用自己的 Docker Hub 账号登录并拉取已发布的 `env-v1` 镜像。
 
 ```bash
-build_context=$(mktemp -d)
-cp Dockerfile requirements-docker.txt "$build_context/"
-docker buildx build --target env --platform linux/amd64 --load \
-  -t lunaforge/fruit-sorting:env-v1 "$build_context"
+git clone -b feat/adaptive-multifinger-grasp git@github.com:Luocaca28/04Fruit_Sorting.git 04Fruit_Sorting
+cd 04Fruit_Sorting
+git submodule update --init -- mujoco_menagerie
+docker login
+docker pull --platform linux/amd64 lunaforge/fruit-sorting:env-v1
 ```
 
 ## 一键运行
@@ -78,7 +79,7 @@ docker compose run --rm fruit-sorting
 
 ## 常见故障
 
-- **镜像拉取被拒绝**。从交接目录重新运行 `docker load -i fruit-sorting-env-v1-linux-amd64.tar.gz`，再用 `docker image inspect lunaforge/fruit-sorting:env-v1` 检查标签。
+- **镜像拉取被拒绝**。确认 Docker Hub 账号已获私有仓库的访问权限。离线时从交接目录运行 `docker load -i fruit-sorting-env-v1-linux-amd64.tar.gz`，再用 `docker image inspect lunaforge/fruit-sorting:env-v1` 检查标签。
 - **模型缺失**。核对交接包 SHA256，从父目录重新执行模型包的解压命令，确保 XML 和网格位于 `04Fruit_Sorting/mujoco_menagerie/`。
 - **扫描下载或校验失败**。检查容器联网和官方资产可用性。若 Ubuntu 的代理只监听宿主机回环地址，可运行 `FRUIT_SORTING_NETWORK_MODE=host docker compose run --rm fruit-sorting assets`。如果已有通过官方渠道取得的固定版本 003/004 GLB，把它们按元数据中的原文件名放到 `assets/downloads/`，再运行 `docker compose run --rm fruit-sorting assets --downloads assets/downloads`。校验错误时保留日志，依据 `metadata.json` 核对文件版本。
 - **输出目录不可写**。在 Ubuntu 或 WSL 的 Linux 文件系统中使用自己的普通账号克隆项目。默认入口以工作区所有者身份写入结果。已有的共享目录需授予项目所有者写权限。
