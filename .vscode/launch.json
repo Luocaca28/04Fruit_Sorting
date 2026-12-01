@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Panda–Sharpa 模型与环境校验",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/fruit_sorting_run.py",
+      "args": [
+        "model"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": true
+    },
+    {
+      "name": "运行全部测试",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/fruit_sorting_run.py",
+      "args": [
+        "test"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": true
+    },
+    {
+      "name": "橙子 RGB-D 抓取",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/fruit_sorting_run.py",
+      "args": [
+        "orange"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": true
+    },
+    {
+      "name": "连续芒果分拣（Day 6）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/fruit_sorting_run.py",
+      "args": [
+        "mango"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": true
+    }
+  ]
+}

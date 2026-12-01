@@ -1,6 +1,6 @@
 # 水果分拣系统的团队开发与发布
 
-GitHub 私有仓库保存项目源码、分支历史和可分发的模型。Docker Hub 的 `lunaforge/fruit-sorting` 用于分发开发环境。公开标签 `env-v1` 和 `env-latest` 只发布 `env` 阶段。完整的 `release` 阶段用于本地复现实验。
+日常交接从 [快速开始](../README_QUICKSTART.md) 恢复 Git bundle、模型包和运行镜像。`lunaforge/fruit-sorting:env-v1` 是 Compose 使用的本地标签。仅在远程地址或标签已经获授权并可用时使用下文的 GitHub 和 Docker Hub 发布流程。完整的 `release` 阶段用于本地复现。
 
 | 构建目标 | 用途 | 内容 |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ GitHub 私有仓库保存项目源码、分支历史和可分发的模型。Dock
 
 ## 1. 首次恢复项目
 
-请先接受 GitHub 私有仓库邀请，并将 SSH 公钥配置到自己的 GitHub 账号。在 Bash 或 Windows 的 WSL 终端执行以下命令。输入发布者提供的私有仓库 SSH 地址。
+已获授权访问私有仓库时，在 Bash 或 Windows 的 WSL 终端执行以下命令。输入项目负责人提供的私有仓库 SSH 地址。
 
 ```bash
 read -r -p 'GitHub 私有仓库的 SSH URL: ' repo
@@ -78,7 +78,7 @@ git push -u origin HEAD
 
 ## 4. 更新和发布公开环境
 
-修改环境依赖后，从项目根在 Bash 或 WSL 构建。临时构建目录只包含 Dockerfile 和公开的依赖清单。使用新版本标签先测试，确认可用后更新 `env-latest`，随后在团队分支更新 `.devcontainer/devcontainer.json`。
+修改环境依赖后，从项目根在 Bash 或 WSL 构建。临时构建目录只包含 Dockerfile 和公开的依赖清单。使用新版本标签先测试，确认可用后更新 `env-latest`，随后在团队分支更新 `compose.yaml` 的运行镜像。
 
 ```bash
 set -e
@@ -131,7 +131,7 @@ docker pull lunaforge/fruit-sorting:env-v1
 ```bash
 set -e
 revision=$(git rev-parse HEAD)
-menagerie=$(git -C mujoco_menagerie rev-parse HEAD)
+menagerie=$(git rev-parse HEAD:mujoco_menagerie)
 state=clean
 if [ -n "$(git status --porcelain)" ]; then state=worktree; fi
 local_build="fruit-sorting:release-build-${revision:0:12}"
@@ -150,22 +150,14 @@ docker run --rm --network none "$release" \
 
 ## 6. 复现连续芒果分拣与 GWGP
 
-原服务器可将整个项目只读挂载为 `/workspace`，供实验读取已授权的扫描网格、参考 XML、纹理和 Git 元数据。每次运行创建新的结果目录。新设备可先运行第 2 节的橙子流程。
+标准 Day 6 运行使用 Compose，扫描从正式来源恢复，参考 XML 按原工位参数重新生成。每次运行分配独立输出目录。
 
 ```bash
-image=lunaforge/fruit-sorting:env-v1
-mkdir -p outputs
-results=$(mktemp -d "$PWD/outputs/docker-day6.XXXXXX")
-docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
-  --mount "type=bind,src=$PWD,dst=/workspace,readonly" \
-  --mount "type=bind,src=$results,dst=/results" "$image" bash -ec '
-    python scripts/sharpa/mango/continuous_sorting.py --output /results/day6
-    python scripts/sharpa/mango/verify_continuous_sorting.py \
-      --trial /results/day6 --report /results/day6-verification.json
-  '
+docker compose run --rm fruit-sorting
+docker compose run --rm fruit-sorting video
 ```
 
-Day 6 从 `configs/fruits/mango/day6_continuous.json` 读取历史参考场景，并使用 003/004 扫描。保留工作区结构和相同的容器挂载路径可加载结果 XML。可在同一容器命令中运行 `python scripts/sharpa/mango/continuous_replay.py /results/day6 --ffmpeg /usr/bin/ffmpeg --fps 15` 生成回放。
+Day 6 使用经 SHA256 校验的 003/004 扫描，运行时生成参考场景。GWGP 等历史研究另有归档输入。保留工作区结构可加载记录的结果 XML。
 
 ```bash
 mkdir -p outputs

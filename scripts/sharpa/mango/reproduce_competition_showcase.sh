@@ -2,17 +2,19 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../../.."
 
-export PYTHONPATH="src:${MANGO_DEPS:-/home/lyc/.cache/fruit_sorting/mango_real_scans}${PYTHONPATH:+:$PYTHONPATH}"
-export MUJOCO_GL="${MUJOCO_GL:-egl}"
+export PYTHONPATH="$PWD/src${MANGO_DEPS:+:$MANGO_DEPS}${PYTHONPATH:+:$PYTHONPATH}"
+export MUJOCO_GL="${MUJOCO_GL:-osmesa}"
 if [[ "$MUJOCO_GL" == osmesa ]]; then
-    export LD_LIBRARY_PATH="${DAY9_OSMESA:-/home/lyc/anaconda3/envs/fruit_mujoco/lib/osmesa}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    if [[ -n "${DAY9_OSMESA:-}" ]]; then
+        export LD_LIBRARY_PATH="$DAY9_OSMESA${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    fi
     export LP_NUM_THREADS="${LP_NUM_THREADS:-2}"
 fi
 export OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
 
-sim=${DAY9_PYTHON:-/home/lyc/anaconda3/envs/fruit_mujoco/bin/python}
-ffmpeg=${DAY9_FFMPEG:-/home/lyc/anaconda3/envs/dff/bin/ffmpeg}
-ffprobe=${DAY9_FFPROBE:-/home/lyc/anaconda3/envs/dff/bin/ffprobe}
+sim=${DAY9_PYTHON:-python3}
+ffmpeg=${DAY9_FFMPEG:-ffmpeg}
+ffprobe=${DAY9_FFPROBE:-ffprobe}
 out=${1:-outputs/sharpa/competition_showcase}
 stage=${2:-all}
 mango=scripts/sharpa/mango

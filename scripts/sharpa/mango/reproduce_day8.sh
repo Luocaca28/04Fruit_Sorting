@@ -2,12 +2,14 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../../.."
 
-export PYTHONPATH="src:${MANGO_DEPS:-/home/lyc/.cache/fruit_sorting/mango_real_scans}"
+export PYTHONPATH="$PWD/src${MANGO_DEPS:+:$MANGO_DEPS}${PYTHONPATH:+:$PYTHONPATH}"
 export MUJOCO_GL=osmesa
-export LD_LIBRARY_PATH="${DAY8_OSMESA:-/home/lyc/anaconda3/envs/fruit_mujoco/lib/osmesa}"
+if [[ -n "${DAY8_OSMESA:-}" ]]; then
+    export LD_LIBRARY_PATH="$DAY8_OSMESA${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
 export LP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
-sim=${DAY8_PYTHON:-/home/lyc/anaconda3/envs/fruit_mujoco/bin/python}
-ffmpeg=${DAY8_FFMPEG:-/home/lyc/anaconda3/envs/dff/bin/ffmpeg}
+sim=${DAY8_PYTHON:-python3}
+ffmpeg=${DAY8_FFMPEG:-ffmpeg}
 out=${1:-"outputs/sharpa/mango_compliance/reproduce_$(date +%Y%m%d_%H%M%S)"}
 mango=scripts/sharpa/mango
 mkdir -p "$(dirname "$out")"
@@ -57,7 +59,7 @@ wait_jobs "${jobs[@]}"
 "$sim" "$mango/day8_peak_limit.py" --output "$out/peak_relief" collect --runs "$out/peak_relief_runs"
 run=("$out"/compliant_grasp_runs/nominal_tactile_*)
 proxy=("$out"/compliant_grasp/nominal_tactile_*.npz)
-if [[ -s "${run[0]}/track_01/trajectory.csv" ]] && rg -q ',PROBE,' "${run[0]}/track_01/trajectory.csv"; then
+if [[ -s "${run[0]}/track_01/trajectory.csv" ]] && grep -q ',PROBE,' "${run[0]}/track_01/trajectory.csv"; then
     "$sim" "$mango/day8_video.py" --run "${run[0]}" --proxies "${proxy[0]}" \
         --output "$out/video/tactile_compliant_interface.mp4" --ffmpeg "$ffmpeg"
 fi

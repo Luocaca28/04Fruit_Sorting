@@ -17,7 +17,6 @@ from run_grasp import RADIUS
 ROOT = OUT / "approach_scene_optimization"
 BASELINE = OUT / "humanlike_optimization"
 OPEN_STAGES = ("OPEN_APPROACH", "ALIGN_ABOVE", "SIZE_ESTIMATE")
-FFMPEG = Path("/home/lyc/anaconda3/envs/dff/bin/ffmpeg")
 SIZE_SOURCE = "MuJoCo fruit_collision sphere geom_size"
 
 
@@ -349,6 +348,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT)
     parser.add_argument("--config", type=Path, default=HERE/"approach_scene_config.json")
+    parser.add_argument("--ffmpeg", default="ffmpeg", help="FFmpeg executable (defaults to PATH)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--simulate-only", action="store_true")
     mode.add_argument("--render-only", action="store_true")
@@ -374,7 +374,7 @@ def main():
     (args.output/"metrics.json").write_text(json.dumps(result, indent=2)+"\n")
     if result["complete"] and not args.simulate_only:
         from approach_scene_video import render
-        render(args.output, cfg, FFMPEG)
+        render(args.output, cfg, args.ffmpeg)
     return int(not result["complete"])
 
 

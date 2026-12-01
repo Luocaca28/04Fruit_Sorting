@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from grasp_approach_scene import FFMPEG, LIFT
+from grasp_approach_scene import LIFT
 from grasp_humanlike import metrics
 from grasp_roll_v2 import ACTIVE_N, DIGITS, HERE, OUT, read_rows, write_rows
 from workbench_presentation import TABLE_CENTER, TABLE_SIZE, THICKNESS, WorkbenchScene

@@ -7,13 +7,13 @@ import subprocess
 
 import numpy as np
 
-from grasp_approach_scene import FFMPEG, ROOT as BASELINE
+from grasp_approach_scene import ROOT as BASELINE
 from grasp_roll_v2 import ACTIVE_N, DIGITS, FPS, columns, mujoco, read_rows
 from workbench_presentation import ROOT, TABLE_SIZE, THICKNESS
 from workbench_presentation_video import HEIGHT, MAIN_W, PIP, VIDEO, WIDTH
 
 
-def verify(folder):
+def verify(folder, ffprobe="ffprobe"):
     model = mujoco.MjModel.from_xml_path(str(folder/"grasp.xml"))
     old = mujoco.MjModel.from_xml_path(str(BASELINE/"grasp.xml"))
     table = model.geom("grasp_table")
@@ -88,7 +88,7 @@ def verify(folder):
     assert np.min(x-size/2) > 0 and np.max(x+size/2) < pip_w
     assert np.min(y-size/2) > 43 and np.max(y+size/2) < pip_h-45
     assert np.min(size) > 90.
-    probe = subprocess.run([str(FFMPEG.with_name("ffprobe")), "-v", "error",
+    probe = subprocess.run([ffprobe, "-v", "error",
                             "-select_streams", "v:0", "-show_entries",
                             "stream=width,height,r_frame_rate,nb_frames", "-of", "json",
                             str(folder/VIDEO)], check=True, capture_output=True, text=True)
@@ -122,8 +122,6 @@ def verify(folder):
 ## 复现
 
 ```bash
-conda activate fruit_mujoco
-export LD_LIBRARY_PATH="$CONDA_PREFIX/lib/osmesa"
 python scripts/sharpa/fruit_grasp/workbench_presentation.py --output outputs/sharpa/fruit_grasp_v2/presentation_scene_reproduction
 python scripts/sharpa/fruit_grasp/verify_workbench_presentation.py --output outputs/sharpa/fruit_grasp_v2/presentation_scene_reproduction
 ```
@@ -134,5 +132,6 @@ python scripts/sharpa/fruit_grasp/verify_workbench_presentation.py --output outp
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT)
+    parser.add_argument("--ffprobe", default="ffprobe", help="FFprobe executable (defaults to PATH)")
     args = parser.parse_args()
-    print(json.dumps(verify(args.output), indent=2))
+    print(json.dumps(verify(args.output, args.ffprobe), indent=2))

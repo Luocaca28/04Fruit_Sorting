@@ -189,7 +189,7 @@ def write_analysis(folder, baseline, cfg):
             lines.append(f"- {path.parent.name}: complete={p['complete']}, prelift XY={p['max_pre_lift_xy_shift_mm']:.3f} mm, reason={p['error'] or 'none'}")
         lines.append("")
     lines += ["## 复现", "", "```bash",
-              "LD_LIBRARY_PATH=/home/lyc/anaconda3/envs/fruit_mujoco/lib/osmesa MUJOCO_GL=osmesa /home/lyc/anaconda3/envs/fruit_mujoco/bin/python scripts/sharpa/fruit_grasp/grasp_humanlike_refined.py",
+              "MUJOCO_GL=osmesa python scripts/sharpa/fruit_grasp/grasp_humanlike_refined.py",
               "```", ""]
     (folder/"refinement_report.md").write_text("\n".join(lines), encoding="utf-8")
 

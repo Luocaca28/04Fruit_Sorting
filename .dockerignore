@@ -14,6 +14,7 @@
 !mujoco_menagerie/sharpa_wave/**
 
 # Pack only the converted CC0 scan and provenance from the scan library.
+assets/downloads/
 assets/fruits/mango/real_scans/**
 !assets/fruits/mango/real_scans/README.md
 !assets/fruits/mango/real_scans/*/metadata.json

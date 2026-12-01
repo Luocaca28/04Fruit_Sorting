@@ -7,7 +7,7 @@ import subprocess
 
 import numpy as np
 
-from grasp_approach_scene import BASELINE, FFMPEG, OPEN_STAGES, ROOT
+from grasp_approach_scene import BASELINE, OPEN_STAGES, ROOT
 from grasp_roll_v2 import ACTIVE_N, DIGITS, columns, mujoco, read_rows
 from verify_humanlike import verify
 
@@ -130,14 +130,16 @@ def validate(folder, baseline, ffprobe):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT)
+    parser.add_argument("--ffmpeg", default="ffmpeg", help="FFmpeg executable (defaults to PATH)")
+    parser.add_argument("--ffprobe", default="ffprobe", help="FFprobe executable (defaults to PATH)")
     args = parser.parse_args()
-    result = validate(args.output, BASELINE, FFMPEG.with_name("ffprobe"))
+    result = validate(args.output, BASELINE, args.ffprobe)
     write_report(args.output, result)
-    comparison_video(args.output, result)
+    comparison_video(args.output, result, args.ffmpeg)
     print(json.dumps(result, indent=2))
 
 
-def comparison_video(folder, result):
+def comparison_video(folder, result, ffmpeg="ffmpeg"):
     name = "grasp_humanlike_five_finger.mp4"
     old = result["old_timing"]["first_bend_s"]
     old_arrival = result["old_timing"]["reference_arrival_s"]
@@ -156,7 +158,7 @@ def comparison_video(folder, result):
         "x=19:y=33:fontsize=13:fontcolor=white[new];"
         "[old][new]hstack=inputs=2"
     )
-    subprocess.run([str(FFMPEG), "-v", "error", "-y", "-i", str(BASELINE/name),
+    subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(BASELINE/name),
                     "-i", str(folder/name), "-t", "9.6", "-filter_complex", filters,
                     "-an", "-c:v", "libx264", "-threads", "3", "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", str(folder/"approach_before_after.mp4")], check=True)
@@ -198,8 +200,6 @@ def write_report(folder, result):
 ## 复现
 
 ```bash
-conda activate fruit_mujoco
-export LD_LIBRARY_PATH="$CONDA_PREFIX/lib/osmesa"
 python scripts/sharpa/fruit_grasp/grasp_approach_scene.py --output outputs/sharpa/fruit_grasp_v2/approach_scene_reproduction
 python scripts/sharpa/fruit_grasp/verify_approach_scene.py --output outputs/sharpa/fruit_grasp_v2/approach_scene_reproduction
 ```

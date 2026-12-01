@@ -326,7 +326,7 @@ def report(folder, baseline, optimized, cfg):
               "球体为完全球形，四元数转角只反映模拟的刚体旋转，不能作为果实可视朝向。",
               f"soft_force_n={cfg['soft_force_n']:.2f} N、abort_force_n={cfg['abort_force_n']:.2f} N 是本次可配置研究保护界限；前者依据 V2 观测峰值 {max(baseline['peak_finger_normal_n'].values()):.3f} N 留约 {(cfg['soft_force_n']/max(baseline['peak_finger_normal_n'].values())-1)*100:.0f}% 瞬态余量，后者低于继承的 V2 3.1 N 紧急退让门限。0.35 N 来自已有轻触标定，模型摩擦系数为 1，150 g 重量约 1.472 N；理想摩擦锥下法向力总量至少约 1.472 N，本次目标另留动态防滑余量。没有真实果实损伤标定，不能据此声称安全无损。",
               "", "## 复现", "", "```bash",
-              "LD_LIBRARY_PATH=/home/lyc/anaconda3/envs/fruit_mujoco/lib/osmesa MUJOCO_GL=osmesa /home/lyc/anaconda3/envs/fruit_mujoco/bin/python scripts/sharpa/fruit_grasp/grasp_humanlike.py",
+              "MUJOCO_GL=osmesa python scripts/sharpa/fruit_grasp/grasp_humanlike.py",
               "```", ""]
     if not optimized["complete"]:
         lines += [f"优化版失败原因：{optimized['error']}", ""]

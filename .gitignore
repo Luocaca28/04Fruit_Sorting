@@ -14,6 +14,7 @@ data/synthetic/
 
 # Keep datasets and experiment products local.
 /data/
+/assets/downloads/
 /assets/fruits/mango/real_scans/*/original/
 *.csv
 *.mp4

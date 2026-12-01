@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from PIL import Image
 
-from grasp_approach_scene import ApproachScene, FFMPEG, HERE, OUT, fmt
+from grasp_approach_scene import ApproachScene, HERE, OUT, fmt
 from grasp_humanlike import metrics
 from grasp_roll_v2 import WristIK, home_data, mujoco, write_rows
 
@@ -114,6 +114,7 @@ class WorkbenchScene(ApproachScene):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT)
+    parser.add_argument("--ffmpeg", default="ffmpeg", help="FFmpeg executable (defaults to PATH)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--simulate-only", action="store_true")
     mode.add_argument("--render-only", action="store_true")
@@ -144,7 +145,7 @@ def main():
             return 1
     if not args.simulate_only:
         from workbench_presentation_video import render
-        render(args.output, cfg, FFMPEG, preview=args.preview)
+        render(args.output, cfg, args.ffmpeg, preview=args.preview)
     return 0
 
 

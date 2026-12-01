@@ -58,7 +58,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--ffmpeg",type=Path,default=Path("/home/lyc/anaconda3/envs/dff/bin/ffmpeg"))
+    p.add_argument("--ffmpeg", default="ffmpeg", help="FFmpeg executable (defaults to PATH)")
     args=p.parse_args()
     add_queue(args.run,args.output,args.ffmpeg)
 

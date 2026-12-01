@@ -2,7 +2,6 @@
 
 from contextlib import ExitStack
 from pathlib import Path
-import shutil
 import subprocess
 
 import numpy as np
@@ -30,7 +29,7 @@ def trace_points(times, values, now, x0, x1, y0, y1, ceiling):
 
 
 def render_video(folder, cfg, ffmpeg=None):
-    ffmpeg = ffmpeg or shutil.which("ffmpeg") or "/home/lyc/anaconda3/envs/dff/bin/ffmpeg"
+    ffmpeg = ffmpeg or "ffmpeg"
     replay = Replay(folder)
     times = np.arange(int(np.floor(replay.times[-1]*FPS))+1)/FPS
     raw = columns(replay.rows, [f"touch_{digit}_n" for digit in DIGITS])

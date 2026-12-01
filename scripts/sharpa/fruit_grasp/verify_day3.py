@@ -7,7 +7,6 @@ import subprocess
 import numpy as np
 
 from day3_hold import HOLD_SECONDS, evaluate_hold
-from grasp_approach_scene import FFMPEG
 from grasp_roll_v2 import DIGITS, FPS, mujoco, read_rows
 from workbench_presentation_video import HEIGHT, VIDEO, WIDTH
 
@@ -50,7 +49,7 @@ def verify_run(folder, reference):
     return dict(run_id=folder.name, samples=len(trajectory), hold=result)
 
 
-def verify_video(folder):
+def verify_video(folder, ffprobe="ffprobe"):
     frames = read_rows(folder/"video_frames.csv")
     force = read_rows(folder/"grasp_contact_force.csv")
     source = {row["time_s"]: row for row in force}
@@ -63,7 +62,7 @@ def verify_video(folder):
             for signal in ("touch", "normal", "filtered"):
                 key = f"{signal}_{digit}_n"
                 assert row[key] == measured[key]
-    probe = subprocess.run([str(FFMPEG.with_name("ffprobe")), "-v", "error", "-select_streams", "v:0",
+    probe = subprocess.run([ffprobe, "-v", "error", "-select_streams", "v:0",
                             "-show_entries", "stream=width,height,r_frame_rate,nb_frames", "-of", "json",
                             str(folder/VIDEO)], check=True, capture_output=True, text=True)
     stream = json.loads(probe.stdout)["streams"][0]
@@ -76,13 +75,14 @@ def verify_video(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
+    parser.add_argument("--ffprobe", default="ffprobe", help="FFprobe executable (defaults to PATH)")
     args = parser.parse_args()
     root = args.root
     reference = mujoco.MjModel.from_xml_path(str(root/"baseline_revalidation"/"grasp.xml"))
     report = dict(single=verify_run(root/"hold_single_final_20261120", reference), runs=[])
     for i in range(1, 6):
         report["runs"].append(verify_run(root/f"hold_repeat_{i:02d}_20261120", reference))
-    report["video"] = verify_video(root/"hold_single_final_20261120")
+    report["video"] = verify_video(root/"hold_single_final_20261120", args.ffprobe)
     report["status"] = "passed"
     (root/"day3_verification.json").write_text(json.dumps(report, indent=2)+"\n")
     print(json.dumps({"status": report["status"], "runs": len(report["runs"]),

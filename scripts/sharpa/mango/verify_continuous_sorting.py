@@ -4,7 +4,6 @@ import csv
 from fractions import Fraction
 import json
 from pathlib import Path
-import shutil
 import subprocess
 
 import mujoco
@@ -148,7 +147,7 @@ def audit_video(folder, times, telemetry, require_video, ffprobe):
     return dict(frames=len(frames), fps=fps, pixels=[stream["width"], stream["height"]])
 
 
-def verify(folder, require_video, ffprobe):
+def verify(folder, require_video, ffprobe, video_dir=None):
     summary = load_json(folder, "summary.json")
     require(summary["passed"] is True and not summary["error"] and not summary["observe_only"],
             f"Recorded episode did not pass: {summary['error'] or 'incomplete acceptance'}")
@@ -354,7 +353,7 @@ def verify(folder, require_video, ffprobe):
         drift = 1000*float(np.linalg.norm(trajectory-trajectory[0], axis=1).max())
         require(drift < 2., f"Non-selected body {body} moved {drift:.3f} mm during the first cycle")
         others_during_first[str(body)] = drift
-    video = audit_video(folder, times, telemetry, require_video, ffprobe)
+    video = audit_video(folder if video_dir is None else video_dir, times, telemetry, require_video, ffprobe)
     return dict(passed=True, samples=n, timestep_s=dt, elapsed_sim_s=float(times[-1]),
                 physical_targets=n_physical, manual_review=n_review, selected_track_order=selected_tracks,
                 other_body_drift_during_first_mm=others_during_first, outcomes=records, video=video)
@@ -363,12 +362,13 @@ def verify(folder, require_video, ffprobe):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial", type=Path, required=True)
+    parser.add_argument("--video-dir", type=Path, help="read the replay from this directory")
     parser.add_argument("--require-video", action="store_true")
-    parser.add_argument("--ffprobe", default=shutil.which("ffprobe") or "/home/lyc/anaconda3/envs/dff/bin/ffprobe")
+    parser.add_argument("--ffprobe", default="ffprobe", help="FFprobe executable (defaults to PATH)")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     try:
-        result = verify(args.trial, args.require_video, args.ffprobe)
+        result = verify(args.trial, args.require_video, args.ffprobe, args.video_dir)
     except (ValueError, KeyError, TypeError, OSError, IndexError, RuntimeError, StopIteration,
             subprocess.SubprocessError) as exc:
         result = dict(passed=False, error=str(exc))

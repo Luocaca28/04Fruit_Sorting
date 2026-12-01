@@ -108,7 +108,7 @@ def main():
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--proxies",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--ffmpeg",type=Path,default=Path("/home/lyc/anaconda3/envs/dff/bin/ffmpeg"))
+    p.add_argument("--ffmpeg", default="ffmpeg", help="FFmpeg executable (defaults to PATH)")
     p.add_argument("--fps",type=int,default=15)
     p.add_argument("--alert-n",type=float,default=CONTACT_ALERT_N)
     args=p.parse_args()

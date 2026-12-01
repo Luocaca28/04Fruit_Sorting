@@ -1,5 +1,5 @@
 {
-  "reference_scene": "outputs/sharpa/mango_real_scan_grasping/recheck_20261120_210247/normal/grasp.xml",
+  "reference_scene": "outputs/.day6_reference/grasp.xml",
   "initial_scene": [
     {
       "specimen": "mango_scan_004",

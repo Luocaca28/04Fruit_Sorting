@@ -1,7 +1,7 @@
 """Audit the independent refinement, including enhanced video annotations."""
 
+import argparse
 import json
-from pathlib import Path
 
 import numpy as np
 
@@ -12,8 +12,10 @@ from verify_humanlike import verify
 
 
 def main():
-    ffprobe = Path("/home/lyc/anaconda3/envs/dff/bin/ffprobe")
-    video_check = verify(ROOT, BASELINE, ffprobe)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ffprobe", default="ffprobe", help="FFprobe executable (defaults to PATH)")
+    args = parser.parse_args()
+    video_check = verify(ROOT, BASELINE, args.ffprobe)
     baseline, refined = analyze(BASELINE), analyze(ROOT)
     if not refined["complete"]:
         raise AssertionError("Refined grasp did not complete")

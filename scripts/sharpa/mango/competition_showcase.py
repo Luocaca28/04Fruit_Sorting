@@ -592,7 +592,7 @@ def main():
     parser.add_argument("stage", choices=("all", "previews", "render", "edit"))
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--run", type=Path, default=RUN)
-    parser.add_argument("--ffmpeg", type=Path, default=Path("/home/lyc/anaconda3/envs/dff/bin/ffmpeg"))
+    parser.add_argument("--ffmpeg", default="ffmpeg", help="FFmpeg executable (defaults to PATH)")
     args = parser.parse_args()
     output, run = args.output.resolve(), args.run.resolve()
     output.mkdir(parents=True, exist_ok=True)

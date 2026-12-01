@@ -85,7 +85,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUT/"humanlike_optimization")
     parser.add_argument("--baseline", type=Path, default=OUT)
-    parser.add_argument("--ffprobe", type=Path, default=Path("/home/lyc/anaconda3/envs/dff/bin/ffprobe"))
+    parser.add_argument("--ffprobe", default="ffprobe", help="FFprobe executable (defaults to PATH)")
     args = parser.parse_args()
     print(json.dumps(verify(args.output, args.baseline, args.ffprobe), indent=2))
 

@@ -1,5 +1,7 @@
 # 柔性感知的水果分拣系统
 
+首次交接、Docker Compose 一键运行和 VS Code 调试见 [快速开始](README_QUICKSTART.md)。
+
 当前采用的机械臂仿真模型是 **Franka Panda + Sharpa Wave 左手**。项目使用
 MuJoCo Menagerie 的 `franka_emika_panda/panda_nohand.xml` 与
 `sharpa_wave/left_hand.xml` 及其原始网格，在运行时组合并导出模型。

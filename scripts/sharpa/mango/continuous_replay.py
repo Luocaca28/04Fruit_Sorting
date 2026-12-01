@@ -207,11 +207,13 @@ class ContinuousViews:
             draw.text((19, 677 + 17 * i), line, font=self.small, fill=INK)
 
 
-def write_video(replay, ffmpeg, fps):
-    target = replay.folder / "continuous_sorting.mp4"
-    pending = replay.folder / "continuous_sorting.tmp.mp4"
-    manifest = replay.folder / "continuous_sorting_frames.csv"
-    pending_manifest = replay.folder / "continuous_sorting_frames.tmp.csv"
+def write_video(replay, ffmpeg, fps, output=None):
+    output = replay.folder if output is None else output
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / "continuous_sorting.mp4"
+    pending = output / "continuous_sorting.tmp.mp4"
+    manifest = output / "continuous_sorting_frames.csv"
+    pending_manifest = output / "continuous_sorting_frames.tmp.csv"
     command = [str(ffmpeg), "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo",
                "-pixel_format", "rgb24", "-video_size", f"{WIDTH}x{HEIGHT}", "-framerate", str(fps),
                "-i", "-", "-an", "-c:v", "libx264", "-threads", "3", "-preset", "fast", "-crf", "18",
@@ -253,6 +255,7 @@ def write_video(replay, ffmpeg, fps):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="run folder with scene.xml, physics.npz, and telemetry.csv")
+    parser.add_argument("--output", type=Path, help="write the replay and frame manifest to this directory")
     parser.add_argument("--ffmpeg", default=shutil.which("ffmpeg"), help="FFmpeg executable")
     parser.add_argument("--fps", type=int, default=DEFAULT_FPS, help="video frame rate (default: %(default)s)")
     args = parser.parse_args()
@@ -260,7 +263,7 @@ def main():
         parser.error("FFmpeg is required. Pass its executable path with --ffmpeg.")
     if args.fps <= 0:
         parser.error("--fps must be positive")
-    for path in write_video(ContinuousReplay(args.run), args.ffmpeg, args.fps):
+    for path in write_video(ContinuousReplay(args.run), args.ffmpeg, args.fps, args.output):
         print(path)
 
 

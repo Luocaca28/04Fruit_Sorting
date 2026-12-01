@@ -1,15 +1,16 @@
 {
   "name": "Fruit Sorting",
-  "image": "lunaforge/fruit-sorting:env-v1",
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "fruit-sorting-dev",
+  "runServices": ["fruit-sorting-dev"],
+  "shutdownAction": "stopCompose",
   "workspaceFolder": "/workspace",
-  "runArgs": ["--platform=linux/amd64"],
   "remoteUser": "fruit",
   "updateRemoteUserUID": true,
-  "postCreateCommand": "test -f outputs/sharpa/panda_sharpa.xml || python scripts/sharpa/build_panda_sharpa.py",
+  "postCreateCommand": "python scripts/fruit_sorting_run.py prepare",
   "customizations": {
     "vscode": {
-      "extensions": ["ms-python.python"],
+      "extensions": ["ms-python.python", "ms-python.debugpy"],
       "settings": {"python.defaultInterpreterPath": "/usr/local/bin/python"}
     }
   }

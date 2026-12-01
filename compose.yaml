@@ -1,0 +1,27 @@
+x-runtime: &runtime
+  image: ${FRUIT_SORTING_IMAGE:-lunaforge/fruit-sorting:env-v1}
+  platform: linux/amd64
+  pull_policy: missing
+  init: true
+  working_dir: /workspace
+  network_mode: ${FRUIT_SORTING_NETWORK_MODE:-bridge}
+  environment:
+    - HTTP_PROXY
+    - HTTPS_PROXY
+    - NO_PROXY
+  volumes:
+    - type: bind
+      source: .
+      target: /workspace
+
+services:
+  fruit-sorting:
+    <<: *runtime
+    user: '0:0'
+    entrypoint: ["python", "scripts/fruit_sorting_run.py", "--workspace-owner"]
+    command: ["mango"]
+
+  fruit-sorting-dev:
+    <<: *runtime
+    profiles: [development]
+    command: ["sleep", "infinity"]
