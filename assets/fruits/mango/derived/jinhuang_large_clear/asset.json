@@ -1,0 +1,68 @@
+{
+  "asset_id": "jinhuang_large_clear",
+  "asset_family": "ambientCG_3DMango001",
+  "model_label": "广西品种近似仿真模型",
+  "cultivar": "jinhuang",
+  "cultivar_name": "金煌芒",
+  "configured_size": "large",
+  "dimensions_m": [
+    0.222,
+    0.11800000000000001,
+    0.096
+  ],
+  "long_axis_m": 0.222,
+  "short_axis_m": 0.11800000000000001,
+  "shape_index": 1.8813559322033897,
+  "mass_kg": 1.075,
+  "ellipsoid_density_proxy_kg_m3": 816.4011863633165,
+  "principal_inertia_kg_m2": [
+    0.001243775,
+    0.003144375,
+    0.00339743
+  ],
+  "physics": {
+    "kind": "rigid_convex_scan",
+    "pad_friction": [
+      0.9,
+      0.006,
+      0.0004
+    ],
+    "table_friction": [
+      0.85,
+      0.85,
+      0.006,
+      0.00065,
+      0.00065
+    ],
+    "reference_force_soft_N": 2.4,
+    "reference_force_abort_N": 3.0
+  },
+  "appearance": {
+    "id": "clear",
+    "kind": "none",
+    "centers_xyz_normalized": [],
+    "radii_xyz_normalized": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "appearance_quality": "clear",
+    "seed": 20261132,
+    "ripeness": 0.79,
+    "blush": 0.28
+  },
+  "defect_surface_area_m2": 0.0,
+  "defect_surface_fraction": 0.0,
+  "mesh_bounds_m": [
+    [
+      -0.111,
+      -0.059000000000000004,
+      -0.048
+    ],
+    [
+      0.111,
+      0.059000000000000004,
+      0.048
+    ]
+  ]
+}

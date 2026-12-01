@@ -1,0 +1,171 @@
+{
+  "id": "mango_scan_004",
+  "title": "Mango01",
+  "author": "V Vanski",
+  "source_url": "https://www.blendkit.com/asset-gallery-detail/b3b51e53-66ba-4ecc-9aad-fb5e26b687ef/",
+  "release_id": "6a1daf5b-8929-4943-beb8-cc5cd2067e89",
+  "license": "Blendkit Royalty Free",
+  "license_url": "https://www.blendkit.com/docs/licenses/",
+  "scan_evidence": "Uploader identifies the work as a mango photoscan with 4K texture. The store's compatible GLB includes a baked texture at a smaller resolution.",
+  "target_long_axis_m_if_unscaled": 0.12,
+  "training_data_permission": "unconfirmed_under_platform_terms",
+  "download_method": "official Blendkit anonymous Free download",
+  "downloads": {
+    "blend": {
+      "endpoint": "https://www.blenderkit.com/api/v1/downloads/9fea5d9a-4342-47c6-9f8b-7e1c1384b9bf/",
+      "filename": "blend_f91b1162-9383-4df9-bde3-a48a92b121c3.blend",
+      "bytes": 47210741,
+      "sha256": "c0ba4fad455cc7bad178156b54342483db488f1dceee56e2aa77704562176903"
+    },
+    "gltf": {
+      "endpoint": "https://www.blenderkit.com/api/v1/downloads/81703b51-226c-4076-af79-168c068f941a/",
+      "filename": "gltf_319115d4-6618-4a24-b4e5-fa2ca2d61e92.glb",
+      "bytes": 231076,
+      "sha256": "04385049daaa82b48cde3f1d5b626a7694e04648c73b4dd6470a4b47812b655b"
+    }
+  },
+  "physical_scan": true,
+  "provenance_level": "publisher or creator attribution plus independent geometry comparison; no raw capture audit",
+  "cultivar": "unknown_cultivar",
+  "geographic_origin": null,
+  "defect_label": "unlabeled",
+  "synthetic_defect": false,
+  "measured_dimensions_m": null,
+  "measured_mass_kg": null,
+  "format": "BLEND (native), GLB (official compatible export)",
+  "source_geometry": "original/gltf_319115d4-6618-4a24-b4e5-fa2ca2d61e92.glb",
+  "source_color": "original/image_01.webp",
+  "source_mesh_name": "Mango_01",
+  "color_texture_pixels": [
+    1024,
+    1024
+  ],
+  "original_hashes_sha256": {
+    "original/blend_f91b1162-9383-4df9-bde3-a48a92b121c3.blend": "c0ba4fad455cc7bad178156b54342483db488f1dceee56e2aa77704562176903",
+    "original/gltf_319115d4-6618-4a24-b4e5-fa2ca2d61e92.glb": "04385049daaa82b48cde3f1d5b626a7694e04648c73b4dd6470a4b47812b655b",
+    "original/image_00.webp": "f410387586f6f1c0b74c2c32f44669197004b7c5aa52e256c87481ab6c4ebd71",
+    "original/image_01.webp": "cce3ffd9f7d92de2cbda0a78e3489548a3897d610a509086fba1339fe8b9bd46",
+    "original/image_02.webp": "1890890c4c3e0a4a3a1c0622503d4d9deb17fba885030aae784cf25b69483260"
+  },
+  "native_archive_preserved": "blend_f91b1162-9383-4df9-bde3-a48a92b121c3.blend",
+  "mujoco_hashes_sha256": {
+    "mujoco/visual.obj": "a3ec79485428669c7ba3f36766e7f6df6dbb3e72308ba64bcd31540e733228a8",
+    "mujoco/base_color.png": "91bcb24daa44a257b36a23206dd645da740001a4c7db09a8c43fa7cc9eb446c2",
+    "mujoco/collision.obj": "e55336e457ebbde9e0a4dce31759cb3e226a752a7d119708e3a64efc80d94e8a"
+  },
+  "vertices": 17728,
+  "triangles": 9270,
+  "visual_area_m2": 0.01737929897858822,
+  "collision_files": [
+    "collision.obj"
+  ],
+  "collision_vertices": 3741,
+  "collision_triangles": 7478,
+  "collision_volume_m3": 0.0002080035458226989,
+  "dimensions_m": [
+    0.0904100434908503,
+    0.06821350178904564,
+    0.06354283444774488
+  ],
+  "aspect_ratios_to_long_axis": [
+    1.0,
+    0.7544903105366718,
+    0.7028293759661287
+  ],
+  "mesh_bounds_m": [
+    [
+      -0.04520502174542515,
+      -0.03410675089452282,
+      -0.03177141722387244
+    ],
+    [
+      0.04520502174542515,
+      0.03410675089452282,
+      0.03177141722387244
+    ]
+  ],
+  "units_policy": "plausible author-export scale retained; physical scale unverified",
+  "conversion": {
+    "source_pca_extents": [
+      0.0904100434908503,
+      0.06821350178904564,
+      0.06354283444774488
+    ],
+    "origin_source": [
+      0.0011356335574662082,
+      0.030149003820616544,
+      -0.0003239175369760489
+    ],
+    "rotation_source_to_local": [
+      [
+        0.8291659087036797,
+        0.28255636938589557,
+        -0.4823336956538104
+      ],
+      [
+        -0.24606141586403074,
+        -0.5902732295193903,
+        -0.7687855969877024
+      ],
+      [
+        -0.5019339353606106,
+        0.7561345201961164,
+        -0.41990821842540743
+      ]
+    ],
+    "uniform_scale_m_per_source_unit": 1.0
+  },
+  "estimated_density_kg_m3": 1050,
+  "estimated_mass_kg": 0.21840372311383385,
+  "estimated_center_of_mass_m": [
+    0.001631047591584784,
+    -0.0004032753118951459,
+    -5.769140466980157e-05
+  ],
+  "estimated_inertia_kg_m2": [
+    [
+      9.510195999149188e-05,
+      -1.4686236787057867e-06,
+      8.45283370825506e-07
+    ],
+    [
+      -1.4686236787057867e-06,
+      0.00013597594457768792,
+      4.3428071079449544e-07
+    ],
+    [
+      8.45283370825506e-07,
+      4.3428071079449544e-07,
+      0.00014343387638826878
+    ]
+  ],
+  "mass_model": "uniform estimated density inside the convex collision proxy",
+  "fit": {
+    "grip_band_definition": "middle 60% of the long axis; visual side faces abs(n_z)<0.75",
+    "all_visual_to_collision_mm": {
+      "n": 20000,
+      "p50": 0.002283298796796826,
+      "p95": 0.0607299107304518,
+      "max": 1.5033086859842781
+    },
+    "grip_side_visual_to_collision_mm": {
+      "n": 6646,
+      "p50": 0.003001028768451902,
+      "p95": 0.06513254106529573,
+      "max": 0.7361078918171962
+    },
+    "grip_band_collision_to_visual_mm": {
+      "n": 4973,
+      "p50": 0.003202448023148447,
+      "p95": 0.046377974886613604,
+      "max": 0.6838363992111528
+    }
+  },
+  "mujoco_pad_probe_mm": {
+    "n": 18,
+    "p50": 0.001881992218655508,
+    "p95": 0.041734440530023,
+    "max": 0.19846257225890346
+  },
+  "pass_selected_grip_fit": true
+}

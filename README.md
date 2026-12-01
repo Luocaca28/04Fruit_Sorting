@@ -4,6 +4,10 @@
 MuJoCo Menagerie 的 `franka_emika_panda/panda_nohand.xml` 与
 `sharpa_wave/left_hand.xml` 及其原始网格，在运行时组合并导出模型。
 
+## 当前研究方向
+
+正式研究对象为广西芒果。当前工作面向百色芒果加工工位，准备外观缺陷剔除、尺寸分级、触觉夹持与规格分装。桂七芒、台农1号和金煌芒的近似资产、数据域与复现步骤见[芒果资产与 RGB-D 场景](docs/mango_workcell.md)。
+
 ## 当前模型
 
 - 组合脚本：[build_panda_sharpa.py](scripts/sharpa/build_panda_sharpa.py)

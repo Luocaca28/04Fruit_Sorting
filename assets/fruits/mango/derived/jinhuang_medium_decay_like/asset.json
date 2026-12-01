@@ -1,0 +1,79 @@
+{
+  "asset_id": "jinhuang_medium_decay_like",
+  "asset_family": "ambientCG_3DMango001",
+  "model_label": "广西品种近似仿真模型",
+  "cultivar": "jinhuang",
+  "cultivar_name": "金煌芒",
+  "configured_size": "medium",
+  "dimensions_m": [
+    0.193,
+    0.105,
+    0.08600000000000001
+  ],
+  "long_axis_m": 0.193,
+  "short_axis_m": 0.105,
+  "shape_index": 1.8380952380952382,
+  "mass_kg": 0.815,
+  "ellipsoid_density_proxy_kg_m3": 893.1284569217958,
+  "principal_inertia_kg_m2": [
+    0.00075065575,
+    0.00181928375,
+    0.0019671655
+  ],
+  "physics": {
+    "kind": "rigid_convex_scan",
+    "pad_friction": [
+      0.9,
+      0.006,
+      0.0004
+    ],
+    "table_friction": [
+      0.85,
+      0.85,
+      0.006,
+      0.00065,
+      0.00065
+    ],
+    "reference_force_soft_N": 2.4,
+    "reference_force_abort_N": 3.0
+  },
+  "appearance": {
+    "id": "decay_like",
+    "kind": "decay_like",
+    "centers_xyz_normalized": [
+      [
+        -0.25,
+        -0.12,
+        0.42
+      ],
+      [
+        -0.33,
+        0.13,
+        0.38
+      ]
+    ],
+    "radii_xyz_normalized": [
+      0.23,
+      0.25,
+      0.22
+    ],
+    "appearance_quality": "visible_defect",
+    "seed": 20261131,
+    "ripeness": 0.95,
+    "blush": 0.28
+  },
+  "defect_surface_area_m2": 0.005342478398233652,
+  "defect_surface_fraction": 0.11362449079751968,
+  "mesh_bounds_m": [
+    [
+      -0.0965,
+      -0.0525,
+      -0.043000000000000003
+    ],
+    [
+      0.0965,
+      0.0525,
+      0.043000000000000003
+    ]
+  ]
+}

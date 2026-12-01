@@ -1,0 +1,79 @@
+{
+  "asset_id": "tainong1_medium_abrasion",
+  "asset_family": "ambientCG_3DMango001",
+  "model_label": "广西品种近似仿真模型",
+  "cultivar": "tainong1",
+  "cultivar_name": "台农1号芒",
+  "configured_size": "medium",
+  "dimensions_m": [
+    0.115,
+    0.074,
+    0.062
+  ],
+  "long_axis_m": 0.115,
+  "short_axis_m": 0.074,
+  "shape_index": 1.5540540540540542,
+  "mass_kg": 0.264,
+  "ellipsoid_density_proxy_kg_m3": 955.6174135080635,
+  "principal_inertia_kg_m2": [
+    0.00012302399999999998,
+    0.00022531080000000002,
+    0.00024685319999999996
+  ],
+  "physics": {
+    "kind": "rigid_convex_scan",
+    "pad_friction": [
+      0.9,
+      0.006,
+      0.0004
+    ],
+    "table_friction": [
+      0.85,
+      0.85,
+      0.006,
+      0.00065,
+      0.00065
+    ],
+    "reference_force_soft_N": 2.4,
+    "reference_force_abort_N": 3.0
+  },
+  "appearance": {
+    "id": "abrasion",
+    "kind": "abrasion",
+    "centers_xyz_normalized": [
+      [
+        0.1,
+        -0.13,
+        0.46
+      ],
+      [
+        0.3,
+        -0.15,
+        0.4
+      ]
+    ],
+    "radii_xyz_normalized": [
+      0.24,
+      0.07,
+      0.16
+    ],
+    "appearance_quality": "visible_defect",
+    "seed": 20261128,
+    "ripeness": 0.76,
+    "blush": 0.83
+  },
+  "defect_surface_area_m2": 0.0006500718300230801,
+  "defect_surface_fraction": 0.031257808208465576,
+  "mesh_bounds_m": [
+    [
+      -0.0575,
+      -0.037,
+      -0.031
+    ],
+    [
+      0.0575,
+      0.037,
+      0.031
+    ]
+  ]
+}

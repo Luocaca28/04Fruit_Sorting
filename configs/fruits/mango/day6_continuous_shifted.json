@@ -1,0 +1,82 @@
+{
+  "reference_scene": "outputs/sharpa/mango_real_scan_grasping/recheck_20261120_210247/normal/grasp.xml",
+  "initial_scene": [
+    {
+      "specimen": "mango_scan_004",
+      "appearance": "normal",
+      "xy_m": [
+        0.517,
+        0.0953
+      ],
+      "yaw_deg": 72,
+      "expected_route": "small"
+    },
+    {
+      "specimen": "mango_scan_004",
+      "appearance": "synthetic_defect",
+      "xy_m": [
+        0.506,
+        0.25
+      ],
+      "yaw_deg": 72,
+      "expected_route": "reject"
+    },
+    {
+      "specimen": "mango_scan_003",
+      "appearance": "normal",
+      "xy_m": [
+        0.9,
+        0.13
+      ],
+      "yaw_deg": 0,
+      "expected_route": "review"
+    }
+  ],
+  "scan_rois_world_xy_m": [
+    [
+      0.42,
+      0.61,
+      0.02,
+      0.33
+    ],
+    [
+      0.8,
+      1.0,
+      0.055,
+      0.22
+    ]
+  ],
+  "grasp_reach_world_xy_m": [
+    0.43,
+    0.62,
+    0.02,
+    0.32
+  ],
+  "max_grasp_short_axis_m": 0.072,
+  "grasp_envelope_m": {
+    "long_axis_m": [
+      0.085,
+      0.125
+    ],
+    "short_axis_m": [
+      0.054,
+      0.095
+    ],
+    "thickness_m": [
+      0.05,
+      0.083
+    ]
+  },
+  "max_binding_error_m": 0.032,
+  "minimum_binding_separation_m": 0.024,
+  "standby_return_s": 3.6,
+  "initial_settle_s": 2.0,
+  "final_dwell_s": 0.6,
+  "bin_y_overrides_m": {
+    "review": 0.142,
+    "medium": -0.21,
+    "small": -0.068,
+    "reject": 0.285,
+    "large": 0.43
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "mango_scan_003",
+  "title": "Mango Fruit Scan",
+  "author": "GL3D Gabriela Linhares",
+  "source_url": "https://www.blendkit.com/asset-gallery-detail/ba500133-ed84-4e43-b1d5-249525169672/",
+  "release_id": "906d830a-939d-4507-a04e-733231f70c61",
+  "license": "Blendkit Royalty Free",
+  "license_url": "https://www.blendkit.com/docs/licenses/",
+  "scan_evidence": "The scanning artist describes a high-poly 3D scan of a ripe mango; the published mesh name includes a distinct capture identifier.",
+  "target_long_axis_m_if_unscaled": 0.115,
+  "training_data_permission": "unconfirmed_under_platform_terms",
+  "download_method": "official Blendkit anonymous Free download",
+  "downloads": {
+    "blend": {
+      "endpoint": "https://www.blenderkit.com/api/v1/downloads/25d10373-8e1e-4205-8b2e-952d246cf7c0/",
+      "filename": "blend_ea83ca8b-9974-40a9-a493-f659733f8d29.blend",
+      "bytes": 3809130,
+      "sha256": "3464d77f75361de6cdf9d1692785592da27051e538e3efe3d6ef3a0068ae20b1"
+    },
+    "gltf": {
+      "endpoint": "https://www.blenderkit.com/api/v1/downloads/d5e97fda-1ae1-4905-9a11-9008724ffbe2/",
+      "filename": "gltf_c7a9751b-54e2-41af-9a81-9969eb15970b.glb",
+      "bytes": 582220,
+      "sha256": "300534eb39d0b429ca955f5aeca5e3607c59c2d9c88ca9feb67480805dc9279c"
+    }
+  },
+  "physical_scan": true,
+  "provenance_level": "publisher or creator attribution plus independent geometry comparison; no raw capture audit",
+  "cultivar": "unknown_cultivar",
+  "geographic_origin": null,
+  "defect_label": "unlabeled",
+  "synthetic_defect": false,
+  "measured_dimensions_m": null,
+  "measured_mass_kg": null,
+  "format": "BLEND (native), GLB (official compatible export)",
+  "source_geometry": "original/gltf_c7a9751b-54e2-41af-9a81-9969eb15970b.glb",
+  "source_color": "original/image_01.webp",
+  "source_mesh_name": "abound_20250725-0955_Manga",
+  "color_texture_pixels": [
+    2048,
+    2048
+  ],
+  "original_hashes_sha256": {
+    "original/blend_ea83ca8b-9974-40a9-a493-f659733f8d29.blend": "3464d77f75361de6cdf9d1692785592da27051e538e3efe3d6ef3a0068ae20b1",
+    "original/gltf_c7a9751b-54e2-41af-9a81-9969eb15970b.glb": "300534eb39d0b429ca955f5aeca5e3607c59c2d9c88ca9feb67480805dc9279c",
+    "original/image_00.webp": "521552b21d1bd386943bf807a047f5864ecc52f79a0e7808cdc80e35542129a2",
+    "original/image_01.webp": "5904a70b08eff7cf9e0262a276eb6d793502fa0538c6c49d4c06e2f63f989cf3",
+    "original/image_02.webp": "3ace1909d521d8a416c5161be802cd75be755ae496d9c0016750640c0c7d854e"
+  },
+  "native_archive_preserved": "blend_ea83ca8b-9974-40a9-a493-f659733f8d29.blend",
+  "mujoco_hashes_sha256": {
+    "mujoco/visual.obj": "a6fca827c71f844d322efba6a081508c4e5c2231707931df695c36f87b5d997e",
+    "mujoco/base_color.png": "bd21e513dafa36916460d8c72aef01ab2beae80795cf3e606647028d65eba2ca",
+    "mujoco/collision.obj": "b759382e64d1d6b6088e6450892601ac1de1cb50932575d6fb4ac6993bc7a085"
+  },
+  "vertices": 51327,
+  "triangles": 100000,
+  "visual_area_m2": 0.027159715990359285,
+  "collision_files": [
+    "collision.obj"
+  ],
+  "collision_vertices": 10066,
+  "collision_triangles": 20128,
+  "collision_volume_m3": 0.000402551618639126,
+  "dimensions_m": [
+    0.11722140621539623,
+    0.08653676421446935,
+    0.07842999462799868
+  ],
+  "aspect_ratios_to_long_axis": [
+    1.0,
+    0.7382334593005705,
+    0.6690757017867734
+  ],
+  "mesh_bounds_m": [
+    [
+      -0.058610703107698114,
+      -0.043268382107234674,
+      -0.03921499731399934
+    ],
+    [
+      0.058610703107698114,
+      0.043268382107234674,
+      0.03921499731399934
+    ]
+  ],
+  "units_policy": "plausible author-export scale retained; physical scale unverified",
+  "conversion": {
+    "source_pca_extents": [
+      0.11722140621539623,
+      0.08653676421446935,
+      0.07842999462799868
+    ],
+    "origin_source": [
+      0.0008958720109414226,
+      0.037995103057860996,
+      0.0008823197101910719
+    ],
+    "rotation_source_to_local": [
+      [
+        0.7310913673908612,
+        -0.13285152007079934,
+        0.6692203569389077
+      ],
+      [
+        0.6669889736570461,
+        0.3456589007930993,
+        -0.6600345697934518
+      ],
+      [
+        -0.14363537707153215,
+        0.9289081751806173,
+        0.3413187374524497
+      ]
+    ],
+    "uniform_scale_m_per_source_unit": 1.0
+  },
+  "estimated_density_kg_m3": 1050,
+  "estimated_mass_kg": 0.4226791995710823,
+  "estimated_center_of_mass_m": [
+    -0.002078333619281159,
+    0.0005510983552927994,
+    0.0005009545164744235
+  ],
+  "estimated_inertia_kg_m2": [
+    [
+      0.00028212397575435005,
+      1.2931431608674535e-06,
+      2.0046264567368527e-06
+    ],
+    [
+      1.2931431608674535e-06,
+      0.00041102133057970285,
+      -1.0338265346649226e-06
+    ],
+    [
+      2.0046264567368527e-06,
+      -1.0338265346649226e-06,
+      0.00044554795873768757
+    ]
+  ],
+  "mass_model": "uniform estimated density inside the convex collision proxy",
+  "fit": {
+    "grip_band_definition": "middle 60% of the long axis; visual side faces abs(n_z)<0.75",
+    "all_visual_to_collision_mm": {
+      "n": 20000,
+      "p50": 0.023078040226637286,
+      "p95": 0.16843702353116285,
+      "max": 3.30786869755028
+    },
+    "grip_side_visual_to_collision_mm": {
+      "n": 6643,
+      "p50": 0.023417417404220098,
+      "p95": 0.13850219844715386,
+      "max": 1.1494127881834375
+    },
+    "grip_band_collision_to_visual_mm": {
+      "n": 5189,
+      "p50": 0.06292771910495287,
+      "p95": 0.18868774071819025,
+      "max": 1.0852283321776175
+    }
+  },
+  "mujoco_pad_probe_mm": {
+    "n": 18,
+    "p50": 0.03946333650516902,
+    "p95": 0.189636488439235,
+    "max": 0.19538249970046198
+  },
+  "pass_selected_grip_fit": true
+}

@@ -1,0 +1,68 @@
+{
+  "asset_id": "guiqi_small_clear",
+  "asset_family": "ambientCG_3DMango001",
+  "model_label": "广西品种近似仿真模型",
+  "cultivar": "guiqi",
+  "cultivar_name": "桂七芒（桂热芒82号）",
+  "configured_size": "small",
+  "dimensions_m": [
+    0.116,
+    0.065,
+    0.055
+  ],
+  "long_axis_m": 0.116,
+  "short_axis_m": 0.065,
+  "shape_index": 1.7846153846153847,
+  "mass_kg": 0.205,
+  "ellipsoid_density_proxy_kg_m3": 944.1069689077948,
+  "principal_inertia_kg_m2": [
+    7.431250000000001e-05,
+    0.00016893025,
+    0.00018123025000000003
+  ],
+  "physics": {
+    "kind": "rigid_convex_scan",
+    "pad_friction": [
+      0.9,
+      0.006,
+      0.0004
+    ],
+    "table_friction": [
+      0.85,
+      0.85,
+      0.006,
+      0.00065,
+      0.00065
+    ],
+    "reference_force_soft_N": 2.4,
+    "reference_force_abort_N": 3.0
+  },
+  "appearance": {
+    "id": "clear",
+    "kind": "none",
+    "centers_xyz_normalized": [],
+    "radii_xyz_normalized": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "appearance_quality": "clear",
+    "seed": 20261120,
+    "ripeness": 0.06000000000000001,
+    "blush": 0.28
+  },
+  "defect_surface_area_m2": 0.0,
+  "defect_surface_fraction": 0.0,
+  "mesh_bounds_m": [
+    [
+      -0.058,
+      -0.0325,
+      -0.0275
+    ],
+    [
+      0.058,
+      0.0325,
+      0.0275
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "fruit": "orange",
+  "seed": 1122,
+  "axis_world": "x",
+  "positions": {"center": 0.0, "left": -0.004, "right": 0.004},
+  "target_source": "sim_ground_truth",
+  "workspace_world_m": [[0.50, 0.06, 0.74], [0.59, 0.15, 0.78]],
+  "pregrasp_tolerance_m": 0.010,
+  "tactile": {
+    "left_digit": "pinky",
+    "right_digit": "thumb",
+    "left_threshold_n": 0.64,
+    "right_threshold_n": 1.12,
+    "dwell_s": 0.17,
+    "unloaded_closing_rate_s_inv": 0.12,
+    "one_side_closing_rate_s_inv": 0.025,
+    "max_closure_progress": 0.24,
+    "wrap_timeout_s": 5.0
+  },
+  "success": {"min_clearance_mm": 40.0, "max_table_support_n": 0.02, "min_hold_s": 2.0},
+  "hold_profile": "Original stationary wrist target and 2.2 s trajectory. Use the same clearance, table support, wrist drift, sustained pad-loss, slip and collision guards for both policies. Individual pad interruptions do not abort HOLD.",
+  "peak_window": "All simulation samples from reset through the end of HOLD or earlier abort."
+}

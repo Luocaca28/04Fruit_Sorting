@@ -1,0 +1,68 @@
+{
+  "asset_id": "tainong1_large_clear",
+  "asset_family": "ambientCG_3DMango001",
+  "model_label": "广西品种近似仿真模型",
+  "cultivar": "tainong1",
+  "cultivar_name": "台农1号芒",
+  "configured_size": "large",
+  "dimensions_m": [
+    0.126,
+    0.081,
+    0.068
+  ],
+  "long_axis_m": 0.126,
+  "short_axis_m": 0.081,
+  "shape_index": 1.5555555555555556,
+  "mass_kg": 0.332,
+  "ellipsoid_density_proxy_kg_m3": 913.639746628441,
+  "principal_inertia_kg_m2": [
+    0.00018567100000000002,
+    0.00034030000000000003,
+    0.00037245420000000005
+  ],
+  "physics": {
+    "kind": "rigid_convex_scan",
+    "pad_friction": [
+      0.9,
+      0.006,
+      0.0004
+    ],
+    "table_friction": [
+      0.85,
+      0.85,
+      0.006,
+      0.00065,
+      0.00065
+    ],
+    "reference_force_soft_N": 2.4,
+    "reference_force_abort_N": 3.0
+  },
+  "appearance": {
+    "id": "clear",
+    "kind": "none",
+    "centers_xyz_normalized": [],
+    "radii_xyz_normalized": [
+      0.1,
+      0.1,
+      0.1
+    ],
+    "appearance_quality": "clear",
+    "seed": 20261129,
+    "ripeness": 0.6000000000000001,
+    "blush": 0.83
+  },
+  "defect_surface_area_m2": 0.0,
+  "defect_surface_fraction": 0.0,
+  "mesh_bounds_m": [
+    [
+      -0.063,
+      -0.0405,
+      -0.034
+    ],
+    [
+      0.063,
+      0.0405,
+      0.034
+    ]
+  ]
+}
