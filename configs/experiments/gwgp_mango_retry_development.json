@@ -1,0 +1,27 @@
+{
+  "base_suite": "configs/experiments/wrench_v2.json",
+  "control_suite": "configs/experiments/trwo_v3.json",
+  "scans": [
+    "mango_002"
+  ],
+  "strategies": [
+    "C"
+  ],
+  "development": {
+    "seeds": [
+      170310,
+      170311
+    ],
+    "yaw_jitter_deg": 0.0
+  },
+  "gwgp": {
+    "friction_prior": 0.68,
+    "mismatch_distance_m": 0.02,
+    "mismatch_normal_cosine": 0.35,
+    "mismatch_dwell_s": 0.085,
+    "wrap_verify_after_s": 1.2,
+    "retry_pose_neighbors": true,
+    "retry_support_envelope": true,
+    "load_trapped_max_predicted_ratio": 0.55
+  }
+}

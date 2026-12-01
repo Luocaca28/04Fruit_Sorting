@@ -416,6 +416,9 @@ def plan_adaptive(grasp, observation, cloud, settings=None, *, geometry_upgrade=
     # Equivalent ellipsoid mass is a visual estimation proxy, not a mass edit.
     weight = float(4*np.pi/3*np.prod(grasp.target.axes_m)*settings["nominal_density_kg_m3"]*9.81)
     options = _prior_variants(grasp, surface, settings)[:int(settings["max_candidates"])]
+    extend = getattr(geometry_upgrade, "extend_candidates", None)
+    if extend is not None:
+        options.extend(extend(options, surface))
     initial_option_count = len(options)
     candidates = []
     for name, bias, angles, thumb in options:

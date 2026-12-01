@@ -1,0 +1,24 @@
+{
+  "frozen_reference": "configs/experiments/trwo_v3.json",
+  "extra_conditions": {
+    "pulse_070": {
+      "pulse": {"during": "TRANSPORT", "after_s": 0.55, "duration_s": 0.18, "force_world_n": [0.0, -0.70, 0.0]}
+    },
+    "pulse_diagonal_050": {
+      "pulse": {"during": "TRANSPORT", "after_s": 0.55, "duration_s": 0.18, "force_world_n": [0.30, -0.40, 0.0]}
+    },
+    "pulse_050_long": {
+      "pulse": {"during": "TRANSPORT", "after_s": 0.55, "duration_s": 0.30, "force_world_n": [0.0, -0.50, 0.0]}
+    }
+  },
+  "smoke": {
+    "conditions": ["pulse_050"],
+    "fruits": ["apple"],
+    "seeds": [171200]
+  },
+  "formal": {
+    "conditions": ["standard", "pulse_050", "pulse_070", "pulse_diagonal_050", "pulse_050_long"],
+    "fruits": ["apple", "tomato"],
+    "seeds": [171210, 171211, 171212, 171213, 171214]
+  }
+}
